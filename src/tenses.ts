@@ -1,5 +1,5 @@
 import { type VerbDefinition, type Tenses, type TenseResult } from "./format.ts";
-import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjugation } from "../lib/tenseHelpers.ts";
+import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjugation, teConverter, getNegTeTense } from "../lib/tenseHelpers.ts";
 
 // exception verbs besides suru and kuru to consider:
 // iku, aru
@@ -22,12 +22,15 @@ zu?
 
 const pastEnding = "た";
 const negativeEnding = "ない";
+const te = "て";
 
 export function getTenses(verb: VerbDefinition): Tenses {
     return {
         past: getPastTense(verb),
         negative: getNegativeTense(verb),
-        pastNegative: getPastNegativeTense(verb)
+        pastNegative: getPastNegativeTense(verb),
+        te: getTeForm(verb),
+        negativeTe: getNegativeTeForm(verb),
     }
 }
 
@@ -69,4 +72,12 @@ function getNegativeTense(verb: VerbDefinition): TenseResult {
 
 function getPastNegativeTense(verb: VerbDefinition): TenseResult {
     return getPastNegTense(getNegativeTense(verb));
+}
+
+function getTeForm(verb: VerbDefinition): TenseResult {
+    return teConverter(getPastTense(verb)); // all japanese verbs conjugate the same in te form and past tense with the exception of their ending
+}
+
+function getNegativeTeForm(verb: VerbDefinition): TenseResult {
+    return getNegTeTense(getNegativeTense(verb));
 }

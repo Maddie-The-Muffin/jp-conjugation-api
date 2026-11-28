@@ -25,8 +25,7 @@ const godanNegativeTenses: Record<string, string> = {
     "ぬ": "なない"
 }
 
-// intended for basic ichidan conjugations where we chop off the ending and slap a new one onto it
-export const getIchidanConjugation = (verb: VerbDefinition, ending: string): TenseResult => {
+const getNewVerbEndings = (verb: VerbDefinition, ending: string): TenseResult => {
     const end = verb.verb.length - 1;
     const hiraganaEnd = verb.verbHiragana.length - 1;
     let newVerb: string = verb.verb.slice(0, end);
@@ -46,20 +45,17 @@ export const getIchidanConjugation = (verb: VerbDefinition, ending: string): Ten
     }
 }
 
-export const getGodanPastTense = (verb: VerbDefinition): TenseResult => {
-    const finalIdx = verb.verb.length - 1;
-    const hiraganaFinalIdx = verb.verbHiragana.length - 1;
-    const end = verb.verb[finalIdx]; // get the verb ending
-    const newEnding: string | undefined = godanPastTenses[end];
+// Used for functions that take in a TenseResult instead of a VerbDefinition
+const getNewVerbEndingsTR = (verb: TenseResult, ending: string): TenseResult => {
+    if (verb.tenses === null || verb.error !== null)
+        return verb;
 
-    if (newEnding === undefined)
-        return { tenses: null, error: `Undefined verb ending ${end}` }
+    let newVerb = verb.tenses.verb.slice(0, verb.tenses.verb.length - 1);
+    let newVerbHiragana = verb.tenses.verbHiragana.slice(0, verb.tenses.verbHiragana.length - 1);
 
-    // Assign the new ending to the verb and its hiragana counterpart, then get its romaji
-    let newVerb: string = verb.verb.slice(0, finalIdx);
-    let newVerbHiragana: string = verb.verbHiragana.slice(0, hiraganaFinalIdx);
-    newVerb += newEnding;
-    newVerbHiragana += newEnding;
+    // add the negative ending to the verbs
+    newVerb += ending;
+    newVerbHiragana += ending;
     const newVerbRomaji = hiraganaToRomaji(newVerbHiragana);
     if (newVerbRomaji.error) {
         return {
@@ -68,6 +64,7 @@ export const getGodanPastTense = (verb: VerbDefinition): TenseResult => {
         }
     }
     else {
+
         return {
             tenses: { verb: newVerb, verbHiragana: newVerbHiragana, verbRomaji: newVerbRomaji.result },
             error: null
@@ -75,33 +72,31 @@ export const getGodanPastTense = (verb: VerbDefinition): TenseResult => {
     }
 }
 
+// intended for basic ichidan conjugations where we chop off the ending and slap a new one onto it
+export const getIchidanConjugation = (verb: VerbDefinition, ending: string): TenseResult => {
+    return getNewVerbEndings(verb, ending);
+}
+
+export const getGodanPastTense = (verb: VerbDefinition): TenseResult => {
+    const finalIdx = verb.verb.length - 1;
+    const end = verb.verb[finalIdx]; // get the verb ending
+    const newEnding: string | undefined = godanPastTenses[end];
+
+    if (newEnding === undefined)
+        return { tenses: null, error: `Undefined verb ending ${end}` }
+
+    return getNewVerbEndings(verb, newEnding);
+}
+
 export const getGodanNegTense = (verb: VerbDefinition): TenseResult => {
     const finalIdx = verb.verb.length - 1;
-    const hiraganaFinalIdx = verb.verbHiragana.length - 1;
     const end = verb.verb[finalIdx]; // get the verb ending
     const newEnding: string | undefined = godanNegativeTenses[end];
 
     if (newEnding === undefined)
         return { tenses: null, error: `Undefined verb ending ${end}` }
 
-    // Assign the new ending to the verb and its hiragana counterpart, then get its romaji
-    let newVerb: string = verb.verb.slice(0, finalIdx);
-    let newVerbHiragana: string = verb.verbHiragana.slice(0, hiraganaFinalIdx);
-    newVerb += newEnding;
-    newVerbHiragana += newEnding;
-    const newVerbRomaji = hiraganaToRomaji(newVerbHiragana);
-    if (newVerbRomaji.error) {
-        return {
-            tenses: null,
-            error: `There was an error with the romaji function: ${newVerbRomaji.error}`
-        }
-    }
-    else {
-        return {
-            tenses: { verb: newVerb, verbHiragana: newVerbHiragana, verbRomaji: newVerbRomaji.result },
-            error: null
-        }
-    }
+    return getNewVerbEndings(verb, newEnding);
 }
 
 // Because all japanese verbs share the same past-negative ending (ie ない -> なかった) we can just take the result of the negative tense
@@ -112,24 +107,29 @@ export const getPastNegTense = (verb: TenseResult): TenseResult => {
         return verb;
 
     // slice off the い from the verbs
-    let pastNeg = verb.tenses.verb.slice(0, verb.tenses.verb.length - 1);
-    let pastNegHiragana = verb.tenses.verbHiragana.slice(0, verb.tenses.verbHiragana.length - 1);
+    return getNewVerbEndingsTR(verb, negativeEnding);
+}
 
-    // add the negative ending to the verbs
-    pastNeg += negativeEnding;
-    pastNegHiragana = negativeEnding;
-    const pastNegRomaji = hiraganaToRomaji(pastNegHiragana);
-    if (pastNegRomaji.error) {
+export const teConverter = (verb: TenseResult): TenseResult => {
+    if (verb.tenses === null || verb.error !== null)
+        return verb;
+
+    const oldEnding = verb.tenses.verb[verb.tenses.verb.length - 1];
+    const newEnding = oldEnding === "た" ? "て" : oldEnding === "だ" ? "で" : "error"
+    if (newEnding === "error") {
         return {
             tenses: null,
-            error: `There was an error with the romaji function: ${pastNegRomaji.error}`
+            error: `Unknown ending in past-to-te-form convertor: ${oldEnding}`
         }
     }
-    else {
+    return getNewVerbEndingsTR(verb, newEnding);
+}
 
-        return {
-            tenses: { verb: pastNeg, verbHiragana: pastNegHiragana, verbRomaji: pastNegRomaji.result },
-            error: null
-        }
-    }
+export const getNegTeTense = (verb: TenseResult): TenseResult => {
+    const negativeEnding = "くて"
+    if (verb.tenses === null || verb.error !== null)
+        return verb;
+
+    // slice off the い from the verbs
+    return getNewVerbEndingsTR(verb, negativeEnding);
 }
