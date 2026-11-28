@@ -17,6 +17,8 @@ export interface Tenses {
     past: TenseResult,
     negative: TenseResult,
     pastNegative: TenseResult,
+    te: TenseResult,
+    negativeTe: TenseResult,
 }
 
 export interface VerbSchema {
