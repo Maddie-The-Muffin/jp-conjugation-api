@@ -126,6 +126,29 @@ const iruVerb: TestVerb = {
         pastNegative: {tenses: { verb: "見なかった", verbHiragana: "みなかった", verbRomaji: "minakatta" }, error: null},
     }
 };
+
+// irregular
+const suru: TestVerb = {
+    verb: "する",
+    verbHiragana: "する",
+    verbRomaji: "suru",
+    tenses: {
+        past: {tenses: { verb: "した", verbHiragana: "した", verbRomaji: "shita" }, error: null},
+        negative: {tenses: { verb: "しない", verbHiragana: "しない", verbRomaji: "shinai" }, error: null},
+        pastNegative: {tenses: { verb: "しなかった", verbHiragana: "しなかった", verbRomaji: "shinakatta" }, error: null},
+    }
+}
+
+const kuru: TestVerb = {
+    verb: "来る",
+    verbHiragana: "くる",
+    verbRomaji: "kuru",
+    tenses: {
+        past: {tenses: { verb: "来た", verbHiragana: "きた", verbRomaji: "kita" }, error: null},
+        negative: {tenses: { verb: "来ない", verbHiragana: "こない", verbRomaji: "konai" }, error: null},
+        pastNegative: {tenses: { verb: "来なかった", verbHiragana: "こなかった", verbRomaji: "konakatta" }, error: null},
+    }
+}
  
 
 type tenseNames = "past" | "negative" | "pastNegative"
@@ -166,6 +189,8 @@ const verbTestSuite = async (tense: tenseNames) => {
     verbTestChunk(iruVerb, tense);
 
     // irregular
+    verbTestChunk(suru, tense);
+    verbTestChunk(kuru, tense);
 
 }
 
@@ -220,6 +245,24 @@ describe("Basic test suite", () =>
 describe("Past tense", () => {
     verbTestSuite("past");
     // todo - add test suites for exception verbs
+    
+    // test iku
+    /*test("Iku in past tense", async () => {
+        const testVerb = "iku";
+        const expected = "行った";
+        const res = await request(app).get(`/verbs/${testVerb}`);
+        assert.isNotEmpty(res.body); // Result body should not be empty
+
+        const body = res.body as VerbResult[];
+        assert.isDefined(body[0]); // First result of body should not be empty
+
+        const tenseResult = body[0].tenses["past"];
+        assert.isNull(tenseResult.error);
+        assert.isNotNull(tenseResult.tenses); // Tenses body should have tenses and NO error
+
+        const actual = tenseResult.tenses.verb;
+        assert.equal(actual, expected, `Actual should be ${expected}`); // Actual should match the expected
+    })*/
 })
 
 describe("Negative tense", () => {
