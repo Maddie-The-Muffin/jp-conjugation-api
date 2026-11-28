@@ -19,7 +19,9 @@ const ruVerb: TestVerb = {
     tenses: {
         past: { tenses: { verb: "走った", verbHiragana: "はしった", verbRomaji: "hashitta" }, error: null },
         negative: { tenses: { verb: "走らない", verbHiragana: "はしらない", verbRomaji: "hashiranai" }, error: null },
-        pastNegative: { tenses: { verb: "走らなかった", verbHiragana: "はしらなかった", verbRomaji: "hashiranakatta" }, error: null }
+        pastNegative: { tenses: { verb: "走らなかった", verbHiragana: "はしらなかった", verbRomaji: "hashiranakatta" }, error: null },
+        te: {tenses: { verb: "走って", verbHiragana: "はしって", verbRomaji: "hashitte" }, error: null},
+        negativeTe: {tenses: { verb: "走らなくて", verbHiragana: "はしらなくて", verbRomaji: "hashiranakute" }, error: null},
     }
 }
 const uVerb: TestVerb = {
@@ -30,6 +32,8 @@ const uVerb: TestVerb = {
         past: {tenses: { verb: "言った", verbHiragana: "いった", verbRomaji: "itta" }, error: null},
         negative: {tenses: { verb: "言わない", verbHiragana: "いわない", verbRomaji: "iwanai" }, error: null},
         pastNegative: {tenses: { verb: "言わなかった", verbHiragana: "いわなかった", verbRomaji: "iwanakatta" }, error: null},
+        te: {tenses: { verb: "言って", verbHiragana: "いって", verbRomaji: "itte" }, error: null},
+        negativeTe: {tenses: { verb: "言わなくて", verbHiragana: "いわなくて", verbRomaji: "iwanakute" }, error: null},
     }
 };
 const tsuVerb: TestVerb = {
@@ -40,6 +44,8 @@ const tsuVerb: TestVerb = {
         past: {tenses: { verb: "待った", verbHiragana: "まった", verbRomaji: "matta" }, error: null},
         negative: {tenses: { verb: "待たない", verbHiragana: "またない", verbRomaji: "matanai" }, error: null},
         pastNegative: {tenses: { verb: "待たなかった", verbHiragana: "またなかった", verbRomaji: "matanakatta" }, error: null},
+        te: {tenses: { verb: "待って", verbHiragana: "まって", verbRomaji: "matte" }, error: null},
+        negativeTe: {tenses: { verb: "待たなくて", verbHiragana: "またなくて", verbRomaji: "matanakute" }, error: null},
     }
 };
 const guVerb: TestVerb = {
@@ -50,6 +56,8 @@ const guVerb: TestVerb = {
         past: {tenses: { verb: "泳いだ", verbHiragana: "およいだ", verbRomaji: "oyoida" }, error: null},
         negative: {tenses: { verb: "泳がない", verbHiragana: "およがない", verbRomaji: "oyoganai" }, error: null},
         pastNegative: {tenses: { verb: "泳がなかった", verbHiragana: "およがなかった", verbRomaji: "oyoganakatta" }, error: null},
+        te: {tenses: { verb: "泳いで", verbHiragana: "およいで", verbRomaji: "oyoide" }, error: null},
+        negativeTe: {tenses: { verb: "泳がなくて", verbHiragana: "およがなくて", verbRomaji: "oyoganakute" }, error: null},
     }
 };
 const kuVerb: TestVerb = {
@@ -60,6 +68,8 @@ const kuVerb: TestVerb = {
         past: {tenses: { verb: "書いた", verbHiragana: "かいた", verbRomaji: "kaita" }, error: null},
         negative: {tenses: { verb: "書かない", verbHiragana: "かかない", verbRomaji: "kakanai" }, error: null},
         pastNegative: {tenses: { verb: "書かなかった", verbHiragana: "かかなかった", verbRomaji: "kakanakatta" }, error: null},
+        te: {tenses: { verb: "書いて", verbHiragana: "かいて", verbRomaji: "kaite" }, error: null},
+        negativeTe: {tenses: { verb: "書かなくて", verbHiragana: "かかなくて", verbRomaji: "kakanakute" }, error: null},
     }
 };
 const suVerb: TestVerb = {
@@ -70,6 +80,8 @@ const suVerb: TestVerb = {
         past: {tenses: { verb: "落とした", verbHiragana: "おとした", verbRomaji: "otoshita" }, error: null},
         negative: {tenses: { verb: "落とさない", verbHiragana: "おとさない", verbRomaji: "otosanai" }, error: null},
         pastNegative: {tenses: { verb: "落とさなかった", verbHiragana: "おとさなかった", verbRomaji: "otosanakatta" }, error: null},
+        te: {tenses: { verb: "落として", verbHiragana: "おとして", verbRomaji: "otoshite" }, error: null},
+        negativeTe: {tenses: { verb: "落とさなくて", verbHiragana: "おとさなくて", verbRomaji: "otosanakute" }, error: null},
     }
 };
 const muVerb: TestVerb = {
@@ -80,6 +92,8 @@ const muVerb: TestVerb = {
         past: {tenses: { verb: "読んだ", verbHiragana: "よんだ", verbRomaji: "yonda" }, error: null},
         negative: {tenses: { verb: "読まない", verbHiragana: "よまない", verbRomaji: "yomanai" }, error: null},
         pastNegative: {tenses: { verb: "読まなかった", verbHiragana: "よまなかった", verbRomaji: "yomanakatta" }, error: null},
+        te: {tenses: { verb: "読んで", verbHiragana: "よんで", verbRomaji: "yonde" }, error: null},
+        negativeTe: {tenses: { verb: "読まなくて", verbHiragana: "よまなくて", verbRomaji: "yomanakute" }, error: null},
     }
 };
 
@@ -91,6 +105,8 @@ const buVerb: TestVerb = {
         past: {tenses: { verb: "学んだ", verbHiragana: "まなんだ", verbRomaji: "mananda" }, error: null},
         negative: {tenses: { verb: "学ばない", verbHiragana: "まなばない", verbRomaji: "manabanai" }, error: null},
         pastNegative: {tenses: { verb: "学ばなかった", verbHiragana: "まなばなかった", verbRomaji: "manabanakatta" }, error: null},
+        te: {tenses: { verb: "学んで", verbHiragana: "まなんで", verbRomaji: "manande" }, error: null},
+        negativeTe: {tenses: { verb: "学ばなくて", verbHiragana: "まなばなくて", verbRomaji: "manabanakute" }, error: null},
     }
 };
 
@@ -102,6 +118,8 @@ const nuVerb: TestVerb = {
         past: {tenses: { verb: "死んだ", verbHiragana: "しんだ", verbRomaji: "shinda" }, error: null},
         negative: {tenses: { verb: "死なない", verbHiragana: "しなない", verbRomaji: "shinanai" }, error: null},
         pastNegative: {tenses: { verb: "死ななかった", verbHiragana: "しななかった", verbRomaji: "shinanakatta" }, error: null},
+        te: {tenses: { verb: "死んで", verbHiragana: "しんで", verbRomaji: "shinde" }, error: null},
+        negativeTe: {tenses: { verb: "死ななくて", verbHiragana: "しななくて", verbRomaji: "shinanakute" }, error: null},
     }
 };
 
@@ -114,6 +132,8 @@ const eruVerb: TestVerb = {
         past: {tenses: { verb: "食べた", verbHiragana: "たべた", verbRomaji: "tabeta" }, error: null},
         negative: {tenses: { verb: "食べない", verbHiragana: "たべない", verbRomaji: "tabenai" }, error: null},
         pastNegative: {tenses: { verb: "食べなかった", verbHiragana: "たべなかった", verbRomaji: "tabenakatta" }, error: null},
+        te: {tenses: { verb: "食べて", verbHiragana: "たべて", verbRomaji: "tabete" }, error: null},
+        negativeTe: {tenses: { verb: "食べなくて", verbHiragana: "たべなくて", verbRomaji: "tabenakute" }, error: null},
     }
 };
 const iruVerb: TestVerb = {
@@ -124,6 +144,8 @@ const iruVerb: TestVerb = {
         past: {tenses: { verb: "見た", verbHiragana: "みた", verbRomaji: "mita" }, error: null},
         negative: {tenses: { verb: "見ない", verbHiragana: "みない", verbRomaji: "minai" }, error: null},
         pastNegative: {tenses: { verb: "見なかった", verbHiragana: "みなかった", verbRomaji: "minakatta" }, error: null},
+        te: {tenses: { verb: "見て", verbHiragana: "みて", verbRomaji: "mite" }, error: null},
+        negativeTe: {tenses: { verb: "見なくて", verbHiragana: "みなくて", verbRomaji: "minakute" }, error: null},
     }
 };
 
@@ -136,6 +158,8 @@ const suru: TestVerb = {
         past: {tenses: { verb: "した", verbHiragana: "した", verbRomaji: "shita" }, error: null},
         negative: {tenses: { verb: "しない", verbHiragana: "しない", verbRomaji: "shinai" }, error: null},
         pastNegative: {tenses: { verb: "しなかった", verbHiragana: "しなかった", verbRomaji: "shinakatta" }, error: null},
+        te: {tenses: { verb: "して", verbHiragana: "して", verbRomaji: "shite" }, error: null},
+        negativeTe: {tenses: { verb: "しなくて", verbHiragana: "しなくて", verbRomaji: "shinakute" }, error: null},
     }
 }
 
@@ -147,11 +171,13 @@ const kuru: TestVerb = {
         past: {tenses: { verb: "来た", verbHiragana: "きた", verbRomaji: "kita" }, error: null},
         negative: {tenses: { verb: "来ない", verbHiragana: "こない", verbRomaji: "konai" }, error: null},
         pastNegative: {tenses: { verb: "来なかった", verbHiragana: "こなかった", verbRomaji: "konakatta" }, error: null},
+        te: {tenses: { verb: "来て", verbHiragana: "きて", verbRomaji: "kite" }, error: null},
+        negativeTe: {tenses: { verb: "来なくて", verbHiragana: "こなくて", verbRomaji: "konakute" }, error: null},
     }
 }
  
 
-type tenseNames = "past" | "negative" | "pastNegative"
+type tenseNames = "past" | "negative" | "pastNegative" | "te" | "negativeTe"
 
 const verbTestChunk = async (verbToTest: TestVerb, tense: tenseNames) => {
     test(`Verb ${verbToTest.verb} returns ${verbToTest.tenses[tense].tenses!.verb} in ${tense} tense`, async () => {
@@ -271,4 +297,14 @@ describe("Negative tense", () => {
 
 describe("Past-negative tense", () => {
     verbTestSuite("pastNegative");
+})
+
+describe("Te-form", () => {
+    verbTestSuite("te");
+
+    // todo: put iku
+})
+
+describe("Negative te-form", () => {
+    verbTestSuite("negativeTe");
 })
