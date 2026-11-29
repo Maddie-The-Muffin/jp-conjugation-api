@@ -2,6 +2,22 @@ import { getTenses } from "./tenses.ts";
 
 export type VerbType = "godan" | "ichidan" | "irregular";
 
+export type tenseNames = "past" | "negative" | "pastNegative" | "te" | "negativeTe" | "politePresent" | "politePast" | "politeNegative" | "politePastNegative" |
+    "politeVolitional"
+
+export interface Tenses {
+    past: TenseResult,
+    negative: TenseResult,
+    pastNegative: TenseResult,
+    te: TenseResult,
+    negativeTe: TenseResult,
+    politePresent: TenseResult,
+    politePast: TenseResult,
+    politeNegative: TenseResult,
+    politePastNegative: TenseResult,
+    politeVolitional: TenseResult,
+}
+
 export interface TenseInfo {
     verb: string,
     verbHiragana: string,
@@ -13,13 +29,6 @@ export interface TenseResult {
     error: string | null,
 }
 
-export interface Tenses {
-    past: TenseResult,
-    negative: TenseResult,
-    pastNegative: TenseResult,
-    te: TenseResult,
-    negativeTe: TenseResult,
-}
 
 export interface VerbSchema {
     verb: string,

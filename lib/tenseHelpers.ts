@@ -1,4 +1,4 @@
-import { type TenseInfo, type TenseResult, type VerbDefinition } from "../src/format.ts";
+import { type tenseNames, type TenseResult, type VerbDefinition } from "../src/format.ts";
 import { hiraganaToRomaji } from "./hiraganaToRomaji.ts";
 
 const godanPastTenses: Record<string, string> = {
@@ -25,6 +25,20 @@ const godanNegativeTenses: Record<string, string> = {
     "ぬ": "なない"
 }
 
+const godanStems: Record<string, string> = {
+    "う": "い",
+    "る": "り",
+    "つ": "ち",
+    "す": "し",
+    "く": "き",
+    "ぐ": "ぎ",
+    "む": "み",
+    "ぶ": "び",
+    "ぬ": "に"
+}
+
+
+// Intended for verbs where we replace the last kana with a different ending (e.g. ichidan verb negative tense)
 const getNewVerbEndings = (verb: VerbDefinition, ending: string): TenseResult => {
     const end = verb.verb.length - 1;
     const hiraganaEnd = verb.verbHiragana.length - 1;
@@ -132,4 +146,47 @@ export const getNegTeTense = (verb: TenseResult): TenseResult => {
 
     // slice off the い from the verbs
     return getNewVerbEndingsTR(verb, negativeEnding);
+}
+
+export const getVerbStem = (verb: VerbDefinition): TenseResult => {
+    if (verb.type === "irregular") {
+        if (verb.verb === "する") return {tenses: {verb: "し", verbHiragana: "し", verbRomaji: "shi"}, error: null};
+        else if (verb.verb === "来る") return {tenses: { verb: "来", verbHiragana: "き", verbRomaji: "ki" }, error: null};
+        else {
+            return {tenses: null, error: `Unknown irregular verb ${verb.verbRomaji}`};
+        }
+    }
+    else if (verb.type === "godan") {
+        // todo: lots of irregular godan verbs here (e.g. gozaru, irassharu)
+
+        const finalIdx = verb.verb.length - 1;
+        const oldEnd = verb.verb[finalIdx];
+        const newEnd: string | undefined = godanStems[oldEnd];
+        if (newEnd === undefined)
+            return { tenses: null, error: `Unidentified godan ending ${oldEnd}` }
+        
+
+        return getNewVerbEndings(verb, newEnd);
+    }
+    else {
+        return getNewVerbEndings(verb, ""); // ichidan verb stem is just slicing off the ru so this is fine
+    }
+}
+
+// todo: write function to add verb endings instead of slicing off the last part
+export const getMasuForms = (verb: VerbDefinition, form: tenseNames): TenseResult => {
+    switch (form) {
+        case "politePresent":
+            return getNewVerbEndingsTR(getVerbStem(verb), "ます")
+        case "politePast":
+            return getNewVerbEndingsTR(getVerbStem(verb), "ました")
+        case "politeNegative":
+            return getNewVerbEndingsTR(getVerbStem(verb), "ません")
+        case "politePastNegative":
+            return getNewVerbEndingsTR(getVerbStem(verb), "ませんでした")
+        case "politeVolitional":
+            return getNewVerbEndingsTR(getVerbStem(verb), "ましょう")
+        default:
+            return { tenses: null, error: `Unknown polite form ${form}` }
+    }
 }

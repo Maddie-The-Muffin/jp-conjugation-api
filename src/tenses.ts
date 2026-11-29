@@ -1,12 +1,11 @@
-import { type VerbDefinition, type Tenses, type TenseResult } from "./format.ts";
-import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjugation, teConverter, getNegTeTense } from "../lib/tenseHelpers.ts";
+import { type VerbDefinition, type Tenses, type TenseResult, type tenseNames } from "./format.ts";
+import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjugation, teConverter, getNegTeTense, getMasuForms } from "../lib/tenseHelpers.ts";
 
 // exception verbs besides suru and kuru to consider:
 // iku, aru
 
 /*
 tense todo:
-te-form (+ negative te?)
 ba-form (conditional)
 tara-form (conditional)
 tai-form
@@ -22,7 +21,6 @@ zu?
 
 const pastEnding = "た";
 const negativeEnding = "ない";
-const te = "て";
 
 export function getTenses(verb: VerbDefinition): Tenses {
     return {
@@ -31,6 +29,11 @@ export function getTenses(verb: VerbDefinition): Tenses {
         pastNegative: getPastNegativeTense(verb),
         te: getTeForm(verb),
         negativeTe: getNegativeTeForm(verb),
+        politePresent: getPoliteForms(verb, "politePresent"),
+        politePast: getPoliteForms(verb, "politePast"),
+        politeNegative: getPoliteForms(verb, "politeNegative"),
+        politePastNegative: getPoliteForms(verb, "politePastNegative"),
+        politeVolitional: getPoliteForms(verb, "politeVolitional"),
     }
 }
 
@@ -80,4 +83,8 @@ function getTeForm(verb: VerbDefinition): TenseResult {
 
 function getNegativeTeForm(verb: VerbDefinition): TenseResult {
     return getNegTeTense(getNegativeTense(verb));
+}
+
+function getPoliteForms(verb: VerbDefinition, form: tenseNames): TenseResult {
+    return getMasuForms(verb, form);
 }
