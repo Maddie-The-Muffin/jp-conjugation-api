@@ -2,7 +2,7 @@ import app from "../src/app.ts";
 import { pool } from "../db/db.ts";
 import { afterAll, assert, assertType, describe, expect, test} from "vitest";
 import request from "supertest"
-import { type Tenses, type VerbResult } from "../src/format.ts";
+import { type Tenses, type tenseNames, type VerbResult } from "../src/format.ts";
 
 interface TestVerb {
     verb: string,
@@ -10,6 +10,8 @@ interface TestVerb {
     verbRomaji: string,
     tenses: Tenses
 }
+
+// empty tense declaration for copy-paste: {tenses: { verb: "", verbHiragana: "", verbRomaji: "" }, error: null},
 
 // godan verbs - 1 of every ending
 const ruVerb: TestVerb = {
@@ -22,6 +24,11 @@ const ruVerb: TestVerb = {
         pastNegative: { tenses: { verb: "走らなかった", verbHiragana: "はしらなかった", verbRomaji: "hashiranakatta" }, error: null },
         te: {tenses: { verb: "走って", verbHiragana: "はしって", verbRomaji: "hashitte" }, error: null},
         negativeTe: {tenses: { verb: "走らなくて", verbHiragana: "はしらなくて", verbRomaji: "hashiranakute" }, error: null},
+        politePresent: {tenses: { verb: "走ります", verbHiragana: "はしります", verbRomaji: "hashirimasu" }, error: null},
+        politePast: {tenses: { verb: "走りました", verbHiragana: "はしりました", verbRomaji: "hashirimashita" }, error: null},
+        politeNegative: {tenses: { verb: "走りません", verbHiragana: "はしりません", verbRomaji: "hashirimasen" }, error: null},
+        politePastNegative: {tenses: { verb: "走りませんでした", verbHiragana: "はしりませんでした", verbRomaji: "hashirimasendeshita" }, error: null},
+        politeVolitional: {tenses: { verb: "走りましょう", verbHiragana: "はしりましょう", verbRomaji: "hashirimashou" }, error: null},
     }
 }
 const uVerb: TestVerb = {
@@ -34,6 +41,11 @@ const uVerb: TestVerb = {
         pastNegative: {tenses: { verb: "言わなかった", verbHiragana: "いわなかった", verbRomaji: "iwanakatta" }, error: null},
         te: {tenses: { verb: "言って", verbHiragana: "いって", verbRomaji: "itte" }, error: null},
         negativeTe: {tenses: { verb: "言わなくて", verbHiragana: "いわなくて", verbRomaji: "iwanakute" }, error: null},
+        politePresent: {tenses: { verb: "言います", verbHiragana: "いいます", verbRomaji: "iimasu" }, error: null},
+        politePast: {tenses: { verb: "言いました", verbHiragana: "いいました", verbRomaji: "iimashita" }, error: null},
+        politeNegative: {tenses: { verb: "言いません", verbHiragana: "いいません", verbRomaji: "iimasen" }, error: null},
+        politePastNegative: {tenses: { verb: "言いませんでした", verbHiragana: "いいませんでした", verbRomaji: "iimasendeshita" }, error: null},
+        politeVolitional: {tenses: { verb: "言いましょう", verbHiragana: "いいましょう", verbRomaji: "iimashou" }, error: null},
     }
 };
 const tsuVerb: TestVerb = {
@@ -46,6 +58,11 @@ const tsuVerb: TestVerb = {
         pastNegative: {tenses: { verb: "待たなかった", verbHiragana: "またなかった", verbRomaji: "matanakatta" }, error: null},
         te: {tenses: { verb: "待って", verbHiragana: "まって", verbRomaji: "matte" }, error: null},
         negativeTe: {tenses: { verb: "待たなくて", verbHiragana: "またなくて", verbRomaji: "matanakute" }, error: null},
+        politePresent: {tenses: { verb: "待ちます", verbHiragana: "まちます", verbRomaji: "machimasu" }, error: null},
+        politePast: {tenses: { verb: "待ちました", verbHiragana: "まちました", verbRomaji: "machimashita" }, error: null},
+        politeNegative: {tenses: { verb: "待ちません", verbHiragana: "まちません", verbRomaji: "machimasen" }, error: null},
+        politePastNegative: {tenses: { verb: "待ちませんでした", verbHiragana: "まちませんでした", verbRomaji: "machimasendeshita" }, error: null},
+        politeVolitional: {tenses: { verb: "待ちましょう", verbHiragana: "まちましょう", verbRomaji: "machimashou" }, error: null},
     }
 };
 const guVerb: TestVerb = {
@@ -58,6 +75,11 @@ const guVerb: TestVerb = {
         pastNegative: {tenses: { verb: "泳がなかった", verbHiragana: "およがなかった", verbRomaji: "oyoganakatta" }, error: null},
         te: {tenses: { verb: "泳いで", verbHiragana: "およいで", verbRomaji: "oyoide" }, error: null},
         negativeTe: {tenses: { verb: "泳がなくて", verbHiragana: "およがなくて", verbRomaji: "oyoganakute" }, error: null},
+        politePresent: {tenses: { verb: "泳ぎます", verbHiragana: "およぎます", verbRomaji: "oyogimasu" }, error: null},
+        politePast: {tenses: { verb: "泳ぎました", verbHiragana: "およぎました", verbRomaji: "oyogimashita" }, error: null},
+        politeNegative: {tenses: { verb: "泳ぎません", verbHiragana: "およぎません", verbRomaji: "oyogimasen" }, error: null},
+        politePastNegative: {tenses: { verb: "泳ぎませんでした", verbHiragana: "およぎませんでした", verbRomaji: "oyogimasendeshita" }, error: null},
+        politeVolitional: {tenses: { verb: "泳ぎましょう", verbHiragana: "およぎましょう", verbRomaji: "oyogimashou" }, error: null},
     }
 };
 const kuVerb: TestVerb = {
@@ -70,6 +92,11 @@ const kuVerb: TestVerb = {
         pastNegative: {tenses: { verb: "書かなかった", verbHiragana: "かかなかった", verbRomaji: "kakanakatta" }, error: null},
         te: {tenses: { verb: "書いて", verbHiragana: "かいて", verbRomaji: "kaite" }, error: null},
         negativeTe: {tenses: { verb: "書かなくて", verbHiragana: "かかなくて", verbRomaji: "kakanakute" }, error: null},
+        politePresent: {tenses: { verb: "書きます", verbHiragana: "かきます", verbRomaji: "kakimasu" }, error: null},
+        politePast: {tenses: { verb: "書きました", verbHiragana: "かきました", verbRomaji: "kakimashita" }, error: null},
+        politeNegative: {tenses: { verb: "書きません", verbHiragana: "かきません", verbRomaji: "kakimasen" }, error: null},
+        politePastNegative: {tenses: { verb: "書きませんでした", verbHiragana: "かきませんでした", verbRomaji: "kakimasendeshita" }, error: null},
+        politeVolitional: {tenses: { verb: "書きましょう", verbHiragana: "かきましょう", verbRomaji: "kakimashou" }, error: null},
     }
 };
 const suVerb: TestVerb = {
@@ -82,6 +109,11 @@ const suVerb: TestVerb = {
         pastNegative: {tenses: { verb: "落とさなかった", verbHiragana: "おとさなかった", verbRomaji: "otosanakatta" }, error: null},
         te: {tenses: { verb: "落として", verbHiragana: "おとして", verbRomaji: "otoshite" }, error: null},
         negativeTe: {tenses: { verb: "落とさなくて", verbHiragana: "おとさなくて", verbRomaji: "otosanakute" }, error: null},
+        politePresent: {tenses: { verb: "落とします", verbHiragana: "おとします", verbRomaji: "otoshimasu" }, error: null},
+        politePast: {tenses: { verb: "落としました", verbHiragana: "おとしました", verbRomaji: "otoshimashita" }, error: null},
+        politeNegative: {tenses: { verb: "落としません", verbHiragana: "おとしません", verbRomaji: "otoshimasen" }, error: null},
+        politePastNegative: {tenses: { verb: "落としませんでした", verbHiragana: "おとしませんでした", verbRomaji: "otoshimasendeshita" }, error: null},
+        politeVolitional: {tenses: { verb: "落としましょう", verbHiragana: "おとしましょう", verbRomaji: "otoshimashou" }, error: null},
     }
 };
 const muVerb: TestVerb = {
@@ -94,6 +126,11 @@ const muVerb: TestVerb = {
         pastNegative: {tenses: { verb: "読まなかった", verbHiragana: "よまなかった", verbRomaji: "yomanakatta" }, error: null},
         te: {tenses: { verb: "読んで", verbHiragana: "よんで", verbRomaji: "yonde" }, error: null},
         negativeTe: {tenses: { verb: "読まなくて", verbHiragana: "よまなくて", verbRomaji: "yomanakute" }, error: null},
+        politePresent: {tenses: { verb: "読みます", verbHiragana: "よみます", verbRomaji: "yomimasu" }, error: null},
+        politePast: {tenses: { verb: "読みました", verbHiragana: "よみました", verbRomaji: "yomimashita" }, error: null},
+        politeNegative: {tenses: { verb: "読みません", verbHiragana: "よみません", verbRomaji: "yomimasen" }, error: null},
+        politePastNegative: {tenses: { verb: "読みませんでした", verbHiragana: "よみませんでした", verbRomaji: "yomimasendeshita" }, error: null},
+        politeVolitional: {tenses: { verb: "読みましょう", verbHiragana: "よみましょう", verbRomaji: "yomimashou" }, error: null},
     }
 };
 
@@ -107,6 +144,11 @@ const buVerb: TestVerb = {
         pastNegative: {tenses: { verb: "学ばなかった", verbHiragana: "まなばなかった", verbRomaji: "manabanakatta" }, error: null},
         te: {tenses: { verb: "学んで", verbHiragana: "まなんで", verbRomaji: "manande" }, error: null},
         negativeTe: {tenses: { verb: "学ばなくて", verbHiragana: "まなばなくて", verbRomaji: "manabanakute" }, error: null},
+        politePresent: {tenses: { verb: "学びます", verbHiragana: "まなびます", verbRomaji: "manabimasu" }, error: null},
+        politePast: {tenses: { verb: "学びました", verbHiragana: "まなびました", verbRomaji: "manabimashita" }, error: null},
+        politeNegative: {tenses: { verb: "学びません", verbHiragana: "まなびません", verbRomaji: "manabimasen" }, error: null},
+        politePastNegative: {tenses: { verb: "学びませんでした", verbHiragana: "まなびませんでした", verbRomaji: "manabimasendeshita" }, error: null},
+        politeVolitional: {tenses: { verb: "学びましょう", verbHiragana: "まなびましょう", verbRomaji: "manabimashou" }, error: null},
     }
 };
 
@@ -120,6 +162,11 @@ const nuVerb: TestVerb = {
         pastNegative: {tenses: { verb: "死ななかった", verbHiragana: "しななかった", verbRomaji: "shinanakatta" }, error: null},
         te: {tenses: { verb: "死んで", verbHiragana: "しんで", verbRomaji: "shinde" }, error: null},
         negativeTe: {tenses: { verb: "死ななくて", verbHiragana: "しななくて", verbRomaji: "shinanakute" }, error: null},
+        politePresent: {tenses: { verb: "死にます", verbHiragana: "しにます", verbRomaji: "shinimasu" }, error: null},
+        politePast: {tenses: { verb: "死にました", verbHiragana: "しにました", verbRomaji: "shinimashita" }, error: null},
+        politeNegative: {tenses: { verb: "死にません", verbHiragana: "しにません", verbRomaji: "shinimasen" }, error: null},
+        politePastNegative: {tenses: { verb: "死にませんでした", verbHiragana: "しにませんでした", verbRomaji: "shinimasendeshita" }, error: null},
+        politeVolitional: {tenses: { verb: "死にましょう", verbHiragana: "しにましょう", verbRomaji: "shinimashou" }, error: null},
     }
 };
 
@@ -134,6 +181,11 @@ const eruVerb: TestVerb = {
         pastNegative: {tenses: { verb: "食べなかった", verbHiragana: "たべなかった", verbRomaji: "tabenakatta" }, error: null},
         te: {tenses: { verb: "食べて", verbHiragana: "たべて", verbRomaji: "tabete" }, error: null},
         negativeTe: {tenses: { verb: "食べなくて", verbHiragana: "たべなくて", verbRomaji: "tabenakute" }, error: null},
+        politePresent: {tenses: { verb: "食べます", verbHiragana: "たべます", verbRomaji: "tabemasu" }, error: null},
+        politePast: {tenses: { verb: "食べました", verbHiragana: "たべました", verbRomaji: "tabemashita" }, error: null},
+        politeNegative: {tenses: { verb: "食べません", verbHiragana: "たべません", verbRomaji: "tabemasen" }, error: null},
+        politePastNegative: {tenses: { verb: "食べませんでした", verbHiragana: "たべませんでした", verbRomaji: "tabemasendeshita" }, error: null},
+        politeVolitional: {tenses: { verb: "食べましょう", verbHiragana: "たべましょう", verbRomaji: "tabemashou" }, error: null},
     }
 };
 const iruVerb: TestVerb = {
@@ -146,6 +198,11 @@ const iruVerb: TestVerb = {
         pastNegative: {tenses: { verb: "見なかった", verbHiragana: "みなかった", verbRomaji: "minakatta" }, error: null},
         te: {tenses: { verb: "見て", verbHiragana: "みて", verbRomaji: "mite" }, error: null},
         negativeTe: {tenses: { verb: "見なくて", verbHiragana: "みなくて", verbRomaji: "minakute" }, error: null},
+        politePresent: {tenses: { verb: "見ます", verbHiragana: "みます", verbRomaji: "mimasu" }, error: null},
+        politePast: {tenses: { verb: "見ました", verbHiragana: "みました", verbRomaji: "mimashita" }, error: null},
+        politeNegative: {tenses: { verb: "見ません", verbHiragana: "みません", verbRomaji: "mimasen" }, error: null},
+        politePastNegative: {tenses: { verb: "見ませんでした", verbHiragana: "みませんでした", verbRomaji: "mimasendeshita" }, error: null},
+        politeVolitional: {tenses: { verb: "見ましょう", verbHiragana: "みましょう", verbRomaji: "mimashou" }, error: null},
     }
 };
 
@@ -160,6 +217,11 @@ const suru: TestVerb = {
         pastNegative: {tenses: { verb: "しなかった", verbHiragana: "しなかった", verbRomaji: "shinakatta" }, error: null},
         te: {tenses: { verb: "して", verbHiragana: "して", verbRomaji: "shite" }, error: null},
         negativeTe: {tenses: { verb: "しなくて", verbHiragana: "しなくて", verbRomaji: "shinakute" }, error: null},
+        politePresent: {tenses: { verb: "します", verbHiragana: "します", verbRomaji: "shimasu" }, error: null},
+        politePast: {tenses: { verb: "しました", verbHiragana: "しました", verbRomaji: "shimashita" }, error: null},
+        politeNegative: {tenses: { verb: "しません", verbHiragana: "しません", verbRomaji: "shimasen" }, error: null},
+        politePastNegative: {tenses: { verb: "しませんでした", verbHiragana: "しませんでした", verbRomaji: "shimasendeshita" }, error: null},
+        politeVolitional: {tenses: { verb: "しましょう", verbHiragana: "しましょう", verbRomaji: "shimashou" }, error: null},
     }
 }
 
@@ -173,11 +235,13 @@ const kuru: TestVerb = {
         pastNegative: {tenses: { verb: "来なかった", verbHiragana: "こなかった", verbRomaji: "konakatta" }, error: null},
         te: {tenses: { verb: "来て", verbHiragana: "きて", verbRomaji: "kite" }, error: null},
         negativeTe: {tenses: { verb: "来なくて", verbHiragana: "こなくて", verbRomaji: "konakute" }, error: null},
+        politePresent: {tenses: { verb: "来ます", verbHiragana: "きます", verbRomaji: "kimasu" }, error: null},
+        politePast: {tenses: { verb: "来ました", verbHiragana: "きました", verbRomaji: "kimashita" }, error: null},
+        politeNegative: {tenses: { verb: "来ません", verbHiragana: "きません", verbRomaji: "kimasen" }, error: null},
+        politePastNegative: {tenses: { verb: "来ませんでした", verbHiragana: "きませんでした", verbRomaji: "kimasendeshita" }, error: null},
+        politeVolitional: {tenses: { verb: "来ましょう", verbHiragana: "きましょう", verbRomaji: "kimashou" }, error: null},
     }
 }
- 
-
-type tenseNames = "past" | "negative" | "pastNegative" | "te" | "negativeTe"
 
 const verbTestChunk = async (verbToTest: TestVerb, tense: tenseNames) => {
     test(`Verb ${verbToTest.verb} returns ${verbToTest.tenses[tense].tenses!.verb} in ${tense} tense`, async () => {
@@ -218,6 +282,24 @@ const verbTestSuite = async (tense: tenseNames) => {
     verbTestChunk(suru, tense);
     verbTestChunk(kuru, tense);
 
+}
+
+const simpleTestSuite = async (verbRomaji: string, expected: string, tense: tenseNames) => {
+    test(`${verbRomaji} in ${tense} tense`, async () => {
+        const testVerb = verbRomaji;
+        const res = await request(app).get(`/verbs/${testVerb}`);
+        assert.isNotEmpty(res.body); // Result body should not be empty
+
+        const body = res.body as VerbResult[];
+        assert.isDefined(body[0]); // First result of body should not be empty
+
+        const tenseResult = body[0].tenses[tense];
+        assert.isNull(tenseResult.error);
+        assert.isNotNull(tenseResult.tenses); // Tenses body should have tenses and NO error
+
+        const actual = tenseResult.tenses.verb;
+        assert.equal(actual, expected, `Actual should be ${expected}`); // Actual should match the expected
+    })
 }
 
 afterAll(async () => {
@@ -273,22 +355,9 @@ describe("Past tense", () => {
     // todo - add test suites for exception verbs
     
     // test iku
-    /*test("Iku in past tense", async () => {
-        const testVerb = "iku";
-        const expected = "行った";
-        const res = await request(app).get(`/verbs/${testVerb}`);
-        assert.isNotEmpty(res.body); // Result body should not be empty
-
-        const body = res.body as VerbResult[];
-        assert.isDefined(body[0]); // First result of body should not be empty
-
-        const tenseResult = body[0].tenses["past"];
-        assert.isNull(tenseResult.error);
-        assert.isNotNull(tenseResult.tenses); // Tenses body should have tenses and NO error
-
-        const actual = tenseResult.tenses.verb;
-        assert.equal(actual, expected, `Actual should be ${expected}`); // Actual should match the expected
-    })*/
+    /*
+    simpleTestSuite("iku", "行った", "past");
+    */
 })
 
 describe("Negative tense", () => {
@@ -307,4 +376,24 @@ describe("Te-form", () => {
 
 describe("Negative te-form", () => {
     verbTestSuite("negativeTe");
+})
+
+describe("Polite present", () => {
+    verbTestSuite("politePresent");
+})
+
+describe("Polite past", () => {
+    verbTestSuite("politePast");
+})
+
+describe("Polite negative", () => {
+    verbTestSuite("politeNegative");
+})
+
+describe("Polite past-negative", () => {
+    verbTestSuite("politePastNegative");
+})
+
+describe("Polite volitional", () => {
+    verbTestSuite("politeVolitional");
 })
