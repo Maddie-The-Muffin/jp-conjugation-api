@@ -1,5 +1,5 @@
 import { type VerbDefinition, type Tenses, type TenseResult, type tenseNames } from "./format.ts";
-import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjugation, teConverter, getNegTeTense, getMasuForms } from "../lib/tenseHelpers.ts";
+import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjugation, teConverter, getNegTeTense, getMasuForms, getTaiForm } from "../lib/tenseHelpers.ts";
 
 // exception verbs besides suru and kuru to consider:
 // iku, aru
@@ -9,7 +9,6 @@ tense todo:
 ba-form (conditional)
 tara-form (conditional)
 tai-form
-masu-kei + its derivatives
 volitional
 passive
 causative
@@ -87,4 +86,9 @@ function getNegativeTeForm(verb: VerbDefinition): TenseResult {
 
 function getPoliteForms(verb: VerbDefinition, form: tenseNames): TenseResult {
     return getMasuForms(verb, form);
+}
+
+// desiderative = "want to"
+function getDesiderativeForm(verb: VerbDefinition): TenseResult {
+    return getTaiForm(verb);
 }

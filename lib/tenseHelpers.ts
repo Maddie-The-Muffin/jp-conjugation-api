@@ -179,7 +179,6 @@ export const getVerbStem = (verb: VerbDefinition): TenseResult => {
     }
 }
 
-// todo: write function to add verb endings instead of slicing off the last part
 export const getMasuForms = (verb: VerbDefinition, form: tenseNames): TenseResult => {
     const verbStem = getVerbStem(verb);
     if (verbStem.tenses === null || verbStem.error !== null)
@@ -198,4 +197,12 @@ export const getMasuForms = (verb: VerbDefinition, form: tenseNames): TenseResul
         default:
             return { tenses: null, error: `Unknown polite form ${form}` }
     }
+}
+
+export const getTaiForm = (verb: VerbDefinition): TenseResult => {
+     const verbStem = getVerbStem(verb);
+    if (verbStem.tenses === null || verbStem.error !== null)
+        return verbStem;
+
+    return concatEnding(verbStem.tenses.verb, verbStem.tenses.verbHiragana, "たい");
 }
