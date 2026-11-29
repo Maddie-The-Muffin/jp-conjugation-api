@@ -37,15 +37,10 @@ const godanStems: Record<string, string> = {
     "ぬ": "に"
 }
 
+const concatEnding = (verb: string, verbHiragana: string, newEnding: string): TenseResult => {
+    let newVerb = verb + newEnding;
+    let newVerbHiragana = verbHiragana + newEnding;
 
-// Intended for verbs where we replace the last kana with a different ending (e.g. ichidan verb negative tense)
-const getNewVerbEndings = (verb: VerbDefinition, ending: string): TenseResult => {
-    const end = verb.verb.length - 1;
-    const hiraganaEnd = verb.verbHiragana.length - 1;
-    let newVerb: string = verb.verb.slice(0, end);
-    let newVerbHiragana: string = verb.verbHiragana.slice(0, hiraganaEnd);
-    newVerb += ending;
-    newVerbHiragana += ending;
     const newVerbRomaji = hiraganaToRomaji(newVerbHiragana);
     if (newVerbRomaji.error) {
         return {
@@ -57,6 +52,17 @@ const getNewVerbEndings = (verb: VerbDefinition, ending: string): TenseResult =>
         tenses: { verb: newVerb, verbHiragana: newVerbHiragana, verbRomaji: newVerbRomaji.result },
         error: null
     }
+}
+
+
+// Intended for verbs where we replace the last kana with a different ending (e.g. ichidan verb negative tense)
+const getNewVerbEndings = (verb: VerbDefinition, ending: string): TenseResult => {
+    const end = verb.verb.length - 1;
+    const hiraganaEnd = verb.verbHiragana.length - 1;
+    let newVerb: string = verb.verb.slice(0, end);
+    let newVerbHiragana: string = verb.verbHiragana.slice(0, hiraganaEnd);
+    return concatEnding(newVerb, newVerbHiragana, ending);
+    
 }
 
 // Used for functions that take in a TenseResult instead of a VerbDefinition
@@ -175,17 +181,20 @@ export const getVerbStem = (verb: VerbDefinition): TenseResult => {
 
 // todo: write function to add verb endings instead of slicing off the last part
 export const getMasuForms = (verb: VerbDefinition, form: tenseNames): TenseResult => {
+    const verbStem = getVerbStem(verb);
+    if (verbStem.tenses === null || verbStem.error !== null)
+        return verbStem;
     switch (form) {
         case "politePresent":
-            return getNewVerbEndingsTR(getVerbStem(verb), "ます")
+            return concatEnding(verbStem.tenses.verb, verbStem.tenses.verbHiragana, "ます")
         case "politePast":
-            return getNewVerbEndingsTR(getVerbStem(verb), "ました")
+            return concatEnding(verbStem.tenses.verb, verbStem.tenses.verbHiragana, "ました")
         case "politeNegative":
-            return getNewVerbEndingsTR(getVerbStem(verb), "ません")
+            return concatEnding(verbStem.tenses.verb, verbStem.tenses.verbHiragana, "ません")
         case "politePastNegative":
-            return getNewVerbEndingsTR(getVerbStem(verb), "ませんでした")
+            return concatEnding(verbStem.tenses.verb, verbStem.tenses.verbHiragana, "ませんでした")
         case "politeVolitional":
-            return getNewVerbEndingsTR(getVerbStem(verb), "ましょう")
+            return concatEnding(verbStem.tenses.verb, verbStem.tenses.verbHiragana, "ましょう")
         default:
             return { tenses: null, error: `Unknown polite form ${form}` }
     }
