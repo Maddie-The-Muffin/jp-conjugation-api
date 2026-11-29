@@ -90,3 +90,10 @@ function getPoliteForms(verb: VerbDefinition, form: tenseNames): TenseResult {
 function getDesiderativeForm(verb: VerbDefinition): TenseResult {
     return getTaiForm(verb);
 }
+
+// Godan: change last 'u' to 'o' sound and add う (e.g. 書く -> 書こう)
+// ichidan: replace ru with you
+// irregular: shiyou / koyou
+function getVolitionalForm(verb: VerbDefinition): TenseResult {
+    return {tenses: null, error: null}
+}
