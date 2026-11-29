@@ -7,15 +7,12 @@ import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjuga
 /*
 tense todo:
 ba-form (conditional)
-tara-form (conditional)
-tai-form
 volitional
 passive
 causative
 passive/causative?
 command
 potential
-zu?
 */
 
 const pastEnding = "た";
@@ -33,6 +30,7 @@ export function getTenses(verb: VerbDefinition): Tenses {
         politeNegative: getPoliteForms(verb, "politeNegative"),
         politePastNegative: getPoliteForms(verb, "politePastNegative"),
         politeVolitional: getPoliteForms(verb, "politeVolitional"),
+        tai: getDesiderativeForm(verb),
     }
 }
 
