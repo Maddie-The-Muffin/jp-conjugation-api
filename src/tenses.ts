@@ -91,9 +91,6 @@ function getDesiderativeForm(verb: VerbDefinition): TenseResult {
     return getTaiForm(verb);
 }
 
-// Godan: change last 'u' to 'o' sound and add う (e.g. 書く -> 書こう)
-// ichidan: replace ru with you
-// irregular: shiyou / koyou
 function getVolitionalForm(verb: VerbDefinition): TenseResult {
     if (verb.type === "irregular") {
         if (verb.verb === "する") return { tenses: {verb: "しよう", verbHiragana: "しよう", verbRomaji: "shiyou"}, error: null }
@@ -106,4 +103,12 @@ function getVolitionalForm(verb: VerbDefinition): TenseResult {
     else {
         return getIchidanConjugation(verb, "よう")
     }
+}
+
+function getCausativeForm(verb: VerbDefinition): TenseResult {
+    return {tenses: null, error: null}
+}
+
+function getPassiveForm(verb: VerbDefinition): TenseResult {
+    return {tenses: null, error: null}
 }
