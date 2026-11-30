@@ -7,9 +7,6 @@ import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjuga
 /*
 tense todo:
 ba-form (conditional)
-passive
-causative
-passive/causative?
 command
 potential
 */
@@ -134,3 +131,15 @@ function getPassiveForm(verb: VerbDefinition): TenseResult {
         return getIchidanConjugation(verb, "られる")
     }
 }
+
+function getCommandForm(verb: VerbDefinition): TenseResult {
+    return {tenses: null, error: null}
+}
+
+function getPotentialForm(verb: VerbDefinition): TenseResult {
+    return {tenses: null, error: null}
+}
+
+function getConditionalForm(verb: VerbDefinition): TenseResult {
+    return {tenses: null, error: null}
+}   
