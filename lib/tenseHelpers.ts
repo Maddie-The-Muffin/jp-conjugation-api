@@ -37,6 +37,18 @@ const godanStems: Record<string, string> = {
     "ぬ": "に"
 }
 
+const godanVolitional: Record<string, string> = {
+    "う": "おう",
+    "る": "ろう",
+    "つ": "とう",
+    "す": "そう",
+    "く": "こう",
+    "ぐ": "ごう",
+    "む": "もう",
+    "ぶ": "ぼう",
+    "ぬ": "のう"
+}
+
 const concatEnding = (verb: string, verbHiragana: string, newEnding: string): TenseResult => {
     let newVerb = verb + newEnding;
     let newVerbHiragana = verbHiragana + newEnding;
@@ -205,4 +217,15 @@ export const getTaiForm = (verb: VerbDefinition): TenseResult => {
         return verbStem;
 
     return concatEnding(verbStem.tenses.verb, verbStem.tenses.verbHiragana, "たい");
+}
+
+export const getGodanVolitional = (verb: VerbDefinition): TenseResult => {
+    const finalIdx = verb.verb.length - 1;
+    const end = verb.verb[finalIdx]; // get the verb ending
+    const newEnding: string | undefined = godanNegativeTenses[end];
+
+    if (newEnding === undefined)
+        return { tenses: null, error: `Undefined verb ending ${end}` }
+
+    return getNewVerbEndings(verb, newEnding);
 }
