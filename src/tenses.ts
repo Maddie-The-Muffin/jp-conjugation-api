@@ -1,15 +1,6 @@
 import { type VerbDefinition, type Tenses, type TenseResult, type tenseNames } from "./format.ts";
-import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjugation, teConverter, getNegTeTense, getMasuForms, getTaiForm, getGodanVolitional, getGodanCausative, getGodanPassive } from "../lib/tenseHelpers.ts";
-
-// exception verbs besides suru and kuru to consider:
-// iku, aru
-
-/*
-tense todo:
-ba-form (conditional)
-command
-potential
-*/
+import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjugation, teConverter, getNegTeTense, 
+    getMasuForms, getTaiForm, getGodanVolitional, getGodanCausative, getGodanPassive, getGodanEForms } from "../lib/tenseHelpers.ts";
 
 const pastEnding = "た";
 const negativeEnding = "ない";
@@ -142,7 +133,7 @@ function getCommandForm(verb: VerbDefinition): TenseResult {
         else return { tenses: null, error: `Unknown irregular verb ${verb.verb}` }
     }
     else if (verb.type === "godan") {
-        return getGodanPassive(verb);
+        return getGodanEForms(verb, "command");
     }
     else {
         if (verb.verb === "くれる") return { tenses: {verb: "くれ", verbHiragana: "くれ", verbRomaji: "kure"}, error: null }
@@ -157,7 +148,7 @@ function getPotentialForm(verb: VerbDefinition): TenseResult {
         else return { tenses: null, error: `Unknown irregular verb ${verb.verb}` }
     }
     else if (verb.type === "godan") {
-        return getGodanPassive(verb);
+        return getGodanEForms(verb, "potential");
     }
     else {
         return getIchidanConjugation(verb, "られる")
@@ -171,7 +162,7 @@ function getConditionalForm(verb: VerbDefinition): TenseResult {
         else return { tenses: null, error: `Unknown irregular verb ${verb.verb}` }
     }
     else if (verb.type === "godan") {
-        return getGodanPassive(verb);
+        return getGodanEForms(verb, "conditional");
     }
     else {
         return getIchidanConjugation(verb, "れば")

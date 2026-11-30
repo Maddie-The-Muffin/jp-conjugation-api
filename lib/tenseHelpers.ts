@@ -281,7 +281,7 @@ export const getGodanPassive = (verb: VerbDefinition): TenseResult => {
 }
 
 // Get the versions of godan verbs that are shared across command, potential, and conditional (ba) form
-const getGodanEForms = (verb: VerbDefinition, tense: tenseNames): TenseResult => {
+export const getGodanEForms = (verb: VerbDefinition, tense: tenseNames): TenseResult => {
     const finalIdx = verb.verb.length - 1;
     const end = verb.verb[finalIdx]; // get the verb ending
     const eStem: string | undefined = godanEEndings[end];
