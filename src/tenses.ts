@@ -1,5 +1,5 @@
 import { type VerbDefinition, type Tenses, type TenseResult, type tenseNames } from "./format.ts";
-import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjugation, teConverter, getNegTeTense, getMasuForms, getTaiForm, getGodanVolitional } from "../lib/tenseHelpers.ts";
+import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjugation, teConverter, getNegTeTense, getMasuForms, getTaiForm, getGodanVolitional, getGodanCausative, getGodanPassive } from "../lib/tenseHelpers.ts";
 
 // exception verbs besides suru and kuru to consider:
 // iku, aru
@@ -106,9 +106,29 @@ function getVolitionalForm(verb: VerbDefinition): TenseResult {
 }
 
 function getCausativeForm(verb: VerbDefinition): TenseResult {
-    return {tenses: null, error: null}
+    if (verb.type === "irregular") {
+        if (verb.verb === "する") return { tenses: {verb: "させる", verbHiragana: "させる", verbRomaji: "saseru"}, error: null }
+        else if (verb.verb === "来る") return { tenses: { verb: "来させる", verbHiragana: "こさせる", verbRomaji: "kosaseru" }, error: null }
+        else return { tenses: null, error: `Unknown irregular verb ${verb.verb}` }
+    }
+    else if (verb.type === "godan") {
+        return getGodanCausative(verb);
+    }
+    else {
+        return getIchidanConjugation(verb, "させる")
+    }
 }
 
 function getPassiveForm(verb: VerbDefinition): TenseResult {
-    return {tenses: null, error: null}
+    if (verb.type === "irregular") {
+        if (verb.verb === "する") return { tenses: {verb: "される", verbHiragana: "される", verbRomaji: "sareru"}, error: null }
+        else if (verb.verb === "来る") return { tenses: { verb: "来られる", verbHiragana: "こられる", verbRomaji: "korareru" }, error: null }
+        else return { tenses: null, error: `Unknown irregular verb ${verb.verb}` }
+    }
+    else if (verb.type === "godan") {
+        return getGodanPassive(verb);
+    }
+    else {
+        return getIchidanConjugation(verb, "られる")
+    }
 }

@@ -49,6 +49,21 @@ const godanVolitional: Record<string, string> = {
     "ぬ": "のう"
 }
 
+// godan verbs share a conjugation rule in both causative & passive forms
+// in that their final kana shifts to the 'a' row (e.g. kakU -> kakAseru, kakAreru)
+// 'u' only shifts to wa (iu -> iWAseru, iWAreru)
+const godanCausativePassive: Record<string, string> = {
+    "う": "わ",
+    "る": "ら",
+    "つ": "た",
+    "す": "さ",
+    "く": "か",
+    "ぐ": "が",
+    "む": "ま",
+    "ぶ": "ば",
+    "ぬ": "な"
+}
+
 const concatEnding = (verb: string, verbHiragana: string, newEnding: string): TenseResult => {
     let newVerb = verb + newEnding;
     let newVerbHiragana = verbHiragana + newEnding;
@@ -212,7 +227,7 @@ export const getMasuForms = (verb: VerbDefinition, form: tenseNames): TenseResul
 }
 
 export const getTaiForm = (verb: VerbDefinition): TenseResult => {
-     const verbStem = getVerbStem(verb);
+    const verbStem = getVerbStem(verb);
     if (verbStem.tenses === null || verbStem.error !== null)
         return verbStem;
 
@@ -222,7 +237,29 @@ export const getTaiForm = (verb: VerbDefinition): TenseResult => {
 export const getGodanVolitional = (verb: VerbDefinition): TenseResult => {
     const finalIdx = verb.verb.length - 1;
     const end = verb.verb[finalIdx]; // get the verb ending
-    const newEnding: string | undefined = godanNegativeTenses[end];
+    const newEnding: string | undefined = godanVolitional[end];
+
+    if (newEnding === undefined)
+        return { tenses: null, error: `Undefined verb ending ${end}` }
+
+    return getNewVerbEndings(verb, newEnding);
+}
+
+export const getGodanCausative = (verb: VerbDefinition): TenseResult => {
+    const finalIdx = verb.verb.length - 1;
+    const end = verb.verb[finalIdx]; // get the verb ending
+    const newEnding: string | undefined = godanCausativePassive[end] + "せる";
+
+    if (newEnding === undefined)
+        return { tenses: null, error: `Undefined verb ending ${end}` }
+
+    return getNewVerbEndings(verb, newEnding);
+}
+
+export const getGodanPassive = (verb: VerbDefinition): TenseResult => {
+    const finalIdx = verb.verb.length - 1;
+    const end = verb.verb[finalIdx]; // get the verb ending
+    const newEnding: string | undefined = godanCausativePassive[end] + "れる";
 
     if (newEnding === undefined)
         return { tenses: null, error: `Undefined verb ending ${end}` }
