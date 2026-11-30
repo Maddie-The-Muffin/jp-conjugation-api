@@ -7,7 +7,6 @@ import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjuga
 /*
 tense todo:
 ba-form (conditional)
-volitional
 passive
 causative
 passive/causative?
@@ -25,6 +24,7 @@ export function getTenses(verb: VerbDefinition): Tenses {
         pastNegative: getPastNegativeTense(verb),
         te: getTeForm(verb),
         negativeTe: getNegativeTeForm(verb),
+        volitional: getVolitionalForm(verb),
         politePresent: getPoliteForms(verb, "politePresent"),
         politePast: getPoliteForms(verb, "politePast"),
         politeNegative: getPoliteForms(verb, "politeNegative"),
