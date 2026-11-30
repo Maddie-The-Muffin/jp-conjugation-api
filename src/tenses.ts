@@ -31,6 +31,8 @@ export function getTenses(verb: VerbDefinition): Tenses {
         politePastNegative: getPoliteForms(verb, "politePastNegative"),
         politeVolitional: getPoliteForms(verb, "politeVolitional"),
         tai: getDesiderativeForm(verb),
+        causative: getCausativeForm(verb),
+        passive: getPassiveForm(verb),
     }
 }
 

@@ -3,7 +3,7 @@ import { getTenses } from "./tenses.ts";
 export type VerbType = "godan" | "ichidan" | "irregular";
 
 export type tenseNames = "past" | "negative" | "pastNegative" | "te" | "negativeTe" | "volitional" | "politePresent" | "politePast" | "politeNegative" | "politePastNegative" |
-    "politeVolitional" | "tai"
+    "politeVolitional" | "tai" | "causative" | "passive"
 
 export interface Tenses {
     past: TenseResult,
@@ -18,6 +18,8 @@ export interface Tenses {
     politePastNegative: TenseResult,
     politeVolitional: TenseResult,
     tai: TenseResult,
+    causative: TenseResult,
+    passive: TenseResult,
 }
 
 export interface TenseInfo {
