@@ -145,7 +145,8 @@ function getCommandForm(verb: VerbDefinition): TenseResult {
         return getGodanPassive(verb);
     }
     else {
-        return getIchidanConjugation(verb, "ろ")
+        if (verb.verb === "くれる") return { tenses: {verb: "くれ", verbHiragana: "くれ", verbRomaji: "kure"}, error: null }
+        else return getIchidanConjugation(verb, "ろ")
     }
 }
 
