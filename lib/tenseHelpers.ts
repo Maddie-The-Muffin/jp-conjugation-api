@@ -64,6 +64,19 @@ const godanCausativePassive: Record<string, string> = {
     "ぬ": "な"
 }
 
+// shared among command, potential, and conditional (ba)
+const godanEEndings: Record<string, string> = {
+    "う": "え",
+    "る": "れ",
+    "つ": "て",
+    "す": "せ",
+    "く": "け",
+    "ぐ": "げ",
+    "む": "め",
+    "ぶ": "べ",
+    "ぬ": "ね"
+}
+
 const concatEnding = (verb: string, verbHiragana: string, newEnding: string): TenseResult => {
     let newVerb = verb + newEnding;
     let newVerbHiragana = verbHiragana + newEnding;
@@ -265,4 +278,22 @@ export const getGodanPassive = (verb: VerbDefinition): TenseResult => {
         return { tenses: null, error: `Undefined verb ending ${end}` }
 
     return getNewVerbEndings(verb, newEnding);
+}
+
+// Get the versions of godan verbs that are shared across command, potential, and conditional (ba) form
+const getGodanEForms = (verb: VerbDefinition, tense: tenseNames): TenseResult => {
+    const finalIdx = verb.verb.length - 1;
+    const end = verb.verb[finalIdx]; // get the verb ending
+    const eStem: string | undefined = godanEEndings[end];
+    
+    switch (tense) {
+        case ("command"):
+            return getNewVerbEndings(verb, eStem);
+        case ("potential"):
+            return getNewVerbEndings(verb, eStem + "る");
+        case ("conditional"):
+            return getNewVerbEndings(verb, eStem + "ば")
+        default:
+            return { tenses: null, error: `Bad tense passed: ${tense}. This function only accepts "command", "potential", and "conditional".` }
+    }
 }

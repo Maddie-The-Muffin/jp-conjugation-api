@@ -30,6 +30,9 @@ export function getTenses(verb: VerbDefinition): Tenses {
         tai: getDesiderativeForm(verb),
         causative: getCausativeForm(verb),
         passive: getPassiveForm(verb),
+        command: getCommandForm(verb),
+        potential: getPotentialForm(verb),
+        conditional: getConditionalForm(verb),
     }
 }
 
@@ -133,13 +136,43 @@ function getPassiveForm(verb: VerbDefinition): TenseResult {
 }
 
 function getCommandForm(verb: VerbDefinition): TenseResult {
-    return {tenses: null, error: null}
+    if (verb.type === "irregular") {
+        if (verb.verb === "する") return { tenses: {verb: "しろ", verbHiragana: "しろ", verbRomaji: "shiro"}, error: null }
+        else if (verb.verb === "来る") return { tenses: { verb: "来い", verbHiragana: "こい", verbRomaji: "koi" }, error: null }
+        else return { tenses: null, error: `Unknown irregular verb ${verb.verb}` }
+    }
+    else if (verb.type === "godan") {
+        return getGodanPassive(verb);
+    }
+    else {
+        return getIchidanConjugation(verb, "ろ")
+    }
 }
 
 function getPotentialForm(verb: VerbDefinition): TenseResult {
-    return {tenses: null, error: null}
+    if (verb.type === "irregular") {
+        if (verb.verb === "する") return { tenses: {verb: "出来る", verbHiragana: "できる", verbRomaji: "dekiru"}, error: null }
+        else if (verb.verb === "来る") return { tenses: { verb: "来られる", verbHiragana: "こられる", verbRomaji: "korareru" }, error: null }
+        else return { tenses: null, error: `Unknown irregular verb ${verb.verb}` }
+    }
+    else if (verb.type === "godan") {
+        return getGodanPassive(verb);
+    }
+    else {
+        return getIchidanConjugation(verb, "られる")
+    }
 }
 
 function getConditionalForm(verb: VerbDefinition): TenseResult {
-    return {tenses: null, error: null}
+    if (verb.type === "irregular") {
+        if (verb.verb === "する") return { tenses: {verb: "すれば", verbHiragana: "すれば", verbRomaji: "sureba"}, error: null }
+        else if (verb.verb === "来る") return { tenses: { verb: "来れば", verbHiragana: "くれば", verbRomaji: "kureba" }, error: null }
+        else return { tenses: null, error: `Unknown irregular verb ${verb.verb}` }
+    }
+    else if (verb.type === "godan") {
+        return getGodanPassive(verb);
+    }
+    else {
+        return getIchidanConjugation(verb, "れば")
+    }
 }   
