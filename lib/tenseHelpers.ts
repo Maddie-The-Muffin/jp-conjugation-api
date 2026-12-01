@@ -261,10 +261,12 @@ export const getGodanVolitional = (verb: VerbDefinition): TenseResult => {
 export const getGodanCausative = (verb: VerbDefinition): TenseResult => {
     const finalIdx = verb.verb.length - 1;
     const end = verb.verb[finalIdx]; // get the verb ending
-    const newEnding: string | undefined = godanCausativePassive[end] + "せる";
+    const aStem: string | undefined = godanCausativePassive[end];
 
-    if (newEnding === undefined)
+    if (aStem === undefined)
         return { tenses: null, error: `Undefined verb ending ${end}` }
+
+    const newEnding: string = aStem + "せる";
 
     return getNewVerbEndings(verb, newEnding);
 }
@@ -272,11 +274,12 @@ export const getGodanCausative = (verb: VerbDefinition): TenseResult => {
 export const getGodanPassive = (verb: VerbDefinition): TenseResult => {
     const finalIdx = verb.verb.length - 1;
     const end = verb.verb[finalIdx]; // get the verb ending
-    const newEnding: string | undefined = godanCausativePassive[end] + "れる";
+    const aStem: string | undefined = godanCausativePassive[end];
 
-    if (newEnding === undefined)
+    if (aStem === undefined)
         return { tenses: null, error: `Undefined verb ending ${end}` }
-
+    
+    const newEnding: string = aStem + "れる";
     return getNewVerbEndings(verb, newEnding);
 }
 
@@ -285,6 +288,9 @@ export const getGodanEForms = (verb: VerbDefinition, tense: tenseNames): TenseRe
     const finalIdx = verb.verb.length - 1;
     const end = verb.verb[finalIdx]; // get the verb ending
     const eStem: string | undefined = godanEEndings[end];
+
+    if (eStem === undefined)
+        return { tenses: null, error: `Undefined verb ending ${end}` }
     
     switch (tense) {
         case ("command"):
