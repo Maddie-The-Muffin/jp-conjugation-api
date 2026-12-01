@@ -1,0 +1,52 @@
+# Copy this file to .github/workflows/ci.yml for GitHub Actions to pick it up.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: jp_conjugation_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # Replaces .env.test (gitignored). loadEnv in vitest.config.ts also reads process.env.
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/jp_conjugation_test
+      PGPASSWORD: postgres
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npx tsc
+
+      - name: Apply schema and seed
+        run: |
+          psql -h localhost -U postgres -d jp_conjugation_test -f db/schema.sql
+          psql -h localhost -U postgres -d jp_conjugation_test -f db/seed.sql
+
+      - name: Run tests
+        run: npx vitest run --typecheck
