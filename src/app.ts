@@ -27,6 +27,7 @@ app.get("/verbs", async (_req, res, next) => {
     }
     catch (err) {
         console.log("oh no");
+        next(err);
     }
 })
 
