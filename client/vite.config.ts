@@ -8,7 +8,8 @@ export default defineConfig({
   server: {
     proxy: { 
       '/verbs': 'http://localhost:3000',
-      '/frontend': 'http://localhost:3000'
+      '/frontend': 'http://localhost:3000',
+      '/quiz/verbs': 'http://localhost:3000',
     }
   }
 })
