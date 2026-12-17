@@ -2,7 +2,7 @@ import app from "../src/app.ts";
 import { pool } from "../db/db.ts";
 import { afterAll, assert, assertType, describe, expect, test} from "vitest";
 import request from "supertest"
-import { type Tenses, type tenseNames, type VerbResult } from "../src/format.ts";
+import type { Tenses, VerbResult, tenseNames } from "../shared/types.ts";
 
 interface TestVerb {
     verb: string,

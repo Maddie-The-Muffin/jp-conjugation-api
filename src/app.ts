@@ -1,6 +1,7 @@
 import express, { type Express, type Request, type Response } from 'express'
 import { pool } from '../db/db.ts';
-import { toVerbFinalResult, toVerbQueryResult, type VerbResult, type VerbDefinition } from './format.ts';
+import { toVerbFinalResult, toVerbQueryResult} from './format.ts';
+import type { VerbResult, VerbDefinition } from "../shared/types.ts"
 
 type searchColumn = "" | "verb" | "verbHiragana" | "verbRomaji";
 
