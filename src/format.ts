@@ -1,5 +1,6 @@
 import { getTenses } from "./tenses.ts";
 
+// already moved
 export type VerbType = "godan" | "ichidan" | "irregular";
 
 export type tenseNames = "past" | "negative" | "pastNegative" | "te" | "negativeTe" | "volitional" | "politePresent" | "politePast" | "politeNegative" | "politePastNegative" |
@@ -45,6 +46,7 @@ export interface VerbSchema {
     type: VerbType
 }
 
+// already moved
 export interface VerbDefinition {
     verb: string,
     verbHiragana: string,
