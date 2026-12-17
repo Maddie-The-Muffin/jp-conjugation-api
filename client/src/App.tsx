@@ -5,6 +5,7 @@ import { getVerbs } from "../hooks/fetchVerbs.ts";
 
 function App() {
   const [message, setMessage] = useState("Loading...");
+  const [allVerbs, setAllVerbs] = useState<VerbResult[]>([]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -14,6 +15,7 @@ function App() {
       }
       else {
         setMessage(res.length.toString());
+        setAllVerbs(res);
       }
     });
 
@@ -21,7 +23,7 @@ function App() {
       controller.abort();
     }
   }, [])
-  
+
   return (
     <>
       <h1>{message}</h1>
