@@ -10,6 +10,10 @@ app.get("/", (req, res) => {
     res.json({message: "Test - Good job!!!!"});
 })
 
+app.get("/frontend", (req, res) => {
+    res.json({message: "This is the front end message"});
+})
+
 // request a verb, in romaji ("/verbs/miru")
 // should return basic conjugations
 // success response should be 200 w verb body

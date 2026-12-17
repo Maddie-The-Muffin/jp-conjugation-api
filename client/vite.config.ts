@@ -6,6 +6,9 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    proxy: { '/verbs': 'https://localhost:3000' }
+    proxy: { 
+      '/verbs': 'http://localhost:3000',
+      '/frontend': 'http://localhost:3000'
+    }
   }
 })
