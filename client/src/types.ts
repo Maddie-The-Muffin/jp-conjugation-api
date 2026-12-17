@@ -1,5 +1,5 @@
 // client-only types
-import type { VerbType, tenseNames, VerbDefinition } from "../../shared/types";
+import type { VerbType, tenseNames, VerbDefinition, TenseInfo } from "../../shared/types";
 
 export interface QuizOptions {
     selectedTenses: tenseNames[],
@@ -10,7 +10,7 @@ export interface QuizOptions {
 
 export interface Question {
     verb: VerbDefinition,
-    tense: tenseNames,
+    tense: TenseInfo,
 }
 
 export type DisplayScript = "kanji" | "hiragana" | "romaji";
