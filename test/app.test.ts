@@ -438,6 +438,14 @@ describe("Basic test suite", () =>
 
         expect(res.status).toBe(404);
     })
+
+    test("Quiz/verbs route returns all verbs with tenses", async () => {
+        const res = await request(app).get("/quiz/verbs");
+
+        expect(res.status).toBe(200);
+        assert.isNotEmpty(res.body);
+        assertType<VerbResult[]>(res.body);
+    })
 })
 
 

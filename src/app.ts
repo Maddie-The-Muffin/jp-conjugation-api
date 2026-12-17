@@ -57,6 +57,20 @@ app.get("/verbs/:id", async (req, res, next) => {
     }
 })
 
+app.get("/quiz/verbs", async (_req, res, next) => {
+    try {
+        const { rows } = await pool.query("SELECT * from verbs"); 
+        if (rows.length == 0) return res.status(404).json({error: "No verbs found"});
+
+        const allVerbs: VerbDefinition[] = rows.map(toVerbQueryResult);
+        const allWithTenses: VerbResult[] = allVerbs.map(toVerbFinalResult);
+        res.json(allWithTenses);
+    }
+    catch (err) {
+        next(err);
+    }
+})
+
 /*
 app.get("/verbs", (req, res) => {
     const queryVerb = req.query.verb as string ?? "";
