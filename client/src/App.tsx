@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { VerbResult } from '../../shared/types.ts';
 import { classLabels, tenseOrder } from '../data/labels.ts';
+import type { DisplayScript } from './types.ts';
 
 import { getVerbs } from "../hooks/fetchVerbs.ts";
 
@@ -11,6 +12,9 @@ function App() {
   const [allVerbs, setAllVerbs] = useState<VerbResult[]>([]);
   const [tenses, setTenses] = useState<Set<string>>(new Set(tenseOrder));
   const [classes, setClasses] = useState<Set<string>>(new Set(classLabels.map(label => label.label)));
+  const [display, setDisplay] = useState<DisplayScript>("kanji");
+  const [furigana, setFurigana] = useState(false);
+
 
   useEffect(() => {
     const controller = new AbortController();
@@ -37,6 +41,10 @@ function App() {
         selectedClasses={classes}
         onTensesChange={setTenses}
         onClassesChange={setClasses}
+        displayMode={display}
+        onDisplayModeChange={setDisplay}
+        furiganaMode={furigana}
+        onFuriganaModeChange={setFurigana}
       />
     </>
   )

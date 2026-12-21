@@ -1,10 +1,15 @@
-import { classLabels, tenseLabels, tenseOrder } from '../data/labels.ts';
+import { classLabels, tenseLabels, tenseOrder, displayLabels } from '../data/labels.ts';
+import type { DisplayScript } from '../src/types.ts';
 
 interface OptionsPanelProps {
     selectedTenses: Set<string>;
     selectedClasses: Set<string>;
     onTensesChange: (next: Set<string>) => void;
     onClassesChange: (next: Set<string>) => void;
+    displayMode: DisplayScript;
+    onDisplayModeChange: (next: DisplayScript) => void;
+    furiganaMode: boolean,
+    onFuriganaModeChange: (next: boolean) => void;
 }
 
 
@@ -13,7 +18,11 @@ function OptionsPanel({
     selectedTenses, 
     selectedClasses, 
     onTensesChange, 
-    onClassesChange
+    onClassesChange,
+    displayMode,
+    onDisplayModeChange,
+    furiganaMode,
+    onFuriganaModeChange
 }: OptionsPanelProps) {
 
     function toggleTense(name: string) {
@@ -35,6 +44,8 @@ function OptionsPanel({
 
         onClassesChange(next);
     }
+
+    const radioName = "display";
 
     return (
     <>
@@ -74,6 +85,36 @@ function OptionsPanel({
             ))}
             {selectedTenses.size < 1 && <p>Please select at least 1 conjugation type.</p>}
 
+        </fieldset>
+        <br />
+        
+        <fieldset>
+            <legend>Select the display script:</legend>
+            {displayLabels.map(label => (
+                    <>
+                    <label key={label.value}>
+                        <input 
+                          type="radio"
+                          name={radioName}
+                          checked={displayMode === label.value}
+                          onChange={() => onDisplayModeChange(label.value)}
+                        />
+                    {label.label}
+                    </label>
+                    </>
+            ))}
+            <br />
+
+            <label >
+                <input 
+                    type="checkbox"
+                    checked={furiganaMode}
+                    onChange={() => onFuriganaModeChange(!furiganaMode)}
+                    disabled={displayMode !== "kanji"}
+                />
+                Show furigana?
+            </label>
+            
         </fieldset>
     </>
     )

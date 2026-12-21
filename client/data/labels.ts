@@ -1,4 +1,5 @@
 import type { tenseNames, VerbType } from "../../shared/types";
+import type { DisplayScript } from "../src/types";
 
 export const tenseLabels: Record<tenseNames, string> = {
     past: "Past",
@@ -32,4 +33,10 @@ export const classLabels: {value: VerbType, label: string}[] =
     { value: "godan", label: "Godan" },
     { value: "ichidan", label: "Ichidan" },
     { value: "irregular", label: "Suru & Kuru" }, 
+]
+
+export const displayLabels: { value: DisplayScript, label: string }[] = [
+    { value: "kanji", label: "Kanji" },
+    { value: "hiragana", label: "Hiragana" },
+    { value: "romaji", label: "Romaji" }
 ]
