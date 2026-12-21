@@ -20,8 +20,16 @@ export const tenseLabels: Record<tenseNames, string> = {
     conditional: "Conditional (Ba)"
 }
 
-export const classLabels: Record<VerbType, string> = {
-    godan: "Godan",
-    ichidan: "Ichidan",
-    irregular: "Suru & Kuru"
-}
+// Ordered array of tense names for UI display
+export const tenseOrder: tenseNames[] = [
+    "past", "negative", "pastNegative", "command", "volitional", "politePresent", "politePast",
+    "politeNegative", "politePastNegative", "te", "negativeTe", "potential", "causative",
+    "passive", "tai", "conditional"
+]
+
+export const classLabels: {value: VerbType, label: string}[] = 
+[    
+    { value: "godan", label: "Godan" },
+    { value: "ichidan", label: "Ichidan" },
+    { value: "irregular", label: "Suru & Kuru" }, 
+]
