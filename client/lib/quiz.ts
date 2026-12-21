@@ -1,4 +1,4 @@
-import { TenseInfo, tenseNames, VerbResult, VerbType } from "../../shared/types.ts";
+import type { TenseInfo, tenseNames, VerbResult, VerbType } from "../../shared/types.ts";
 import type { Question } from "../src/types.ts"
 
 export function fetchValidQuestions(allVerbs: VerbResult[], verbClasses: VerbType[], tenses: tenseNames[]): 
