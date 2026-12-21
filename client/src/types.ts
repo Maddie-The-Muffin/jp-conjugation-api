@@ -11,6 +11,7 @@ export interface QuizOptions {
 export interface Question {
     verb: VerbDefinition,
     tense: TenseInfo,
+    currentTense: tenseNames,
 }
 
 export type DisplayScript = "kanji" | "hiragana" | "romaji";

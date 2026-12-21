@@ -20,7 +20,7 @@ function App() {
   useEffect(() => {
     const controller = new AbortController();
     getVerbs(controller).then((res) => {
-      if (typeof res === "string") {
+      if (typeof res === "string") { // string denotes error message
         setMessage(res);
       }
       else {
@@ -48,6 +48,7 @@ function App() {
           furiganaOn: furigana,
         }}
        />
+      <br />
       <OptionsPanel 
         selectedTenses={tenses}
         selectedClasses={classes}

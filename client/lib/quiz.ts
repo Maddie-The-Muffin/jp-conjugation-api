@@ -14,6 +14,7 @@ export function fetchValidQuestions(allVerbs: VerbResult[], verbClasses: VerbTyp
                     questions.push({
                         verb: verb,
                         tense: verb.tenses[t].tenses!,
+                        currentTense: t,
                     })
                 }
             })
