@@ -1,6 +1,6 @@
-import { tenseNames } from "../../shared/types";
+import type { tenseNames, VerbType } from "../../shared/types";
 
-const tenseLabels: Record<tenseNames, string> = {
+export const tenseLabels: Record<tenseNames, string> = {
     past: "Past",
     negative: "Negative",
     pastNegative: "Past Negative",
@@ -18,4 +18,10 @@ const tenseLabels: Record<tenseNames, string> = {
     tai: "Tai-Form (\"Want To\")",
     command: "Command",
     conditional: "Conditional (Ba)"
+}
+
+export const classLabels: Record<VerbType, string> = {
+    godan: "Godan",
+    ichidan: "Ichidan",
+    irregular: "Suru & Kuru"
 }
