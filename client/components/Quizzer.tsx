@@ -1,5 +1,7 @@
+import { useState } from "react";
+
 import type { VerbResult } from "../../shared/types"
-import type { QuizOptions } from "../src/types";
+import type { QuizOptions, Question, ResultStatus } from "../src/types";
 import { fetchValidQuestions, fetchRandomQuestion } from "../lib/quiz.ts";
 
 interface QuizzerProps {
@@ -11,12 +13,15 @@ function Quizzer({
     verbs,
     options,
 }: QuizzerProps) {
+    const [status, setStatus] = useState<ResultStatus>("answering");
+    const [input, setInput] = useState("");
 
-    const validQuestions = fetchValidQuestions(verbs, options.selectedVerbTypes, options.selectedTenses);
-    console.log("valid questions: " + validQuestions.length);
+    const [curQuestion, setCurQuestion] = useState<Question | null>(() =>
+        fetchRandomQuestion(
+            fetchValidQuestions(verbs, options.selectedVerbTypes, options.selectedTenses)
+        )
+    );
 
-    const curQuestion = fetchRandomQuestion(validQuestions);
-    
     const getDisplayVerb = (): string => {
         console.log("option: " + options.displayScript);
         if (curQuestion !== null) {
@@ -34,10 +39,15 @@ function Quizzer({
     return (
     <>
         
-        {curQuestion ? 
+        {curQuestion ? <>
             <h2>Conjugate {getDisplayVerb()} into {curQuestion.currentTense}</h2>
+
+            <form>
+
+            </form>
+            </>
             :
-            <p>No valid questions found</p>
+            <p>No valid questions found! Try a different selection of options.</p>
             // todo: put verb definition
         }
     </>
