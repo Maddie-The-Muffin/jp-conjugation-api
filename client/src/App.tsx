@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react'
 import type { VerbResult } from '../../shared/types.ts';
+import { classLabels, tenseOrder } from '../data/labels.ts';
 
 import { getVerbs } from "../hooks/fetchVerbs.ts";
+
+import OptionsPanel from "../components/OptionsPanel.tsx";
 
 function App() {
   const [message, setMessage] = useState("Loading...");
   const [allVerbs, setAllVerbs] = useState<VerbResult[]>([]);
+  const [tenses, setTenses] = useState<Set<string>>(new Set(tenseOrder));
+  const [classes, setClasses] = useState<Set<string>>(new Set(classLabels.map(label => label.label)));
 
   useEffect(() => {
     const controller = new AbortController();
@@ -26,7 +31,13 @@ function App() {
 
   return (
     <>
-      <h1>{message}</h1>
+      <h1>{allVerbs != null ? allVerbs.length : "oh no " + message}</h1>
+      <OptionsPanel 
+        selectedTenses={tenses}
+        selectedClasses={classes}
+        onTensesChange={setTenses}
+        onClassesChange={setClasses}
+      />
     </>
   )
 }
