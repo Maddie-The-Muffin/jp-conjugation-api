@@ -23,8 +23,8 @@ export const tenseLabels: Record<tenseNames, string> = {
 // Ordered array of tense names for UI display
 export const tenseOrder: tenseNames[] = [
     "past", "negative", "pastNegative", "command", "volitional", "politePresent", "politePast",
-    "politeNegative", "politePastNegative", "te", "negativeTe", "potential", "causative",
-    "passive", "tai", "conditional"
+    "politeNegative", "politePastNegative", "politeVolitional", 
+    "te", "negativeTe", "potential", "causative", "passive", "tai", "conditional"
 ]
 
 export const classLabels: {value: VerbType, label: string}[] = 
