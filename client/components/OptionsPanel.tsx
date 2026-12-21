@@ -1,11 +1,12 @@
+import type { tenseNames, VerbType } from '../../shared/types.ts';
 import { classLabels, tenseLabels, tenseOrder, displayLabels } from '../data/labels.ts';
 import type { DisplayScript } from '../src/types.ts';
 
 interface OptionsPanelProps {
-    selectedTenses: Set<string>;
-    selectedClasses: Set<string>;
-    onTensesChange: (next: Set<string>) => void;
-    onClassesChange: (next: Set<string>) => void;
+    selectedTenses: Set<tenseNames>;
+    selectedClasses: Set<VerbType>;
+    onTensesChange: (next: Set<tenseNames>) => void;
+    onClassesChange: (next: Set<VerbType>) => void;
     displayMode: DisplayScript;
     onDisplayModeChange: (next: DisplayScript) => void;
     furiganaMode: boolean,
@@ -25,7 +26,7 @@ function OptionsPanel({
     onFuriganaModeChange
 }: OptionsPanelProps) {
 
-    function toggleTense(name: string) {
+    function toggleTense(name: tenseNames) {
         const next = new Set(selectedTenses);
         if (next.has(name))
             next.delete(name);
@@ -35,7 +36,7 @@ function OptionsPanel({
         onTensesChange(next);
     }
 
-    function toggleClasses(name: string) {
+    function toggleClasses(name: VerbType) {
         const next = new Set(selectedClasses);
         if (next.has(name))
             next.delete(name);
@@ -54,11 +55,11 @@ function OptionsPanel({
 
             {classLabels.map(cl => (
                 <>
-                <label key={cl.label}>
+                <label key={cl.value}>
                     <input 
                       type="checkbox"
-                      checked={selectedClasses.has(cl.label)}
-                      onChange={() => toggleClasses(cl.label)}
+                      checked={selectedClasses.has(cl.value)}
+                      onChange={() => toggleClasses(cl.value)}
                     />
                     {cl.label}
                 </label>

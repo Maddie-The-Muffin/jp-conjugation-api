@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
-import type { VerbResult } from '../../shared/types.ts';
-import { classLabels, tenseOrder } from '../data/labels.ts';
+import type { tenseNames, VerbResult, VerbType } from '../../shared/types.ts';
+import { classLabels, tenseLabels, tenseOrder } from '../data/labels.ts';
 import type { DisplayScript } from './types.ts';
 
 import { getVerbs } from "../hooks/fetchVerbs.ts";
 
 import OptionsPanel from "../components/OptionsPanel.tsx";
+import Quizzer from "../components/Quizzer.tsx";
 
 function App() {
   const [message, setMessage] = useState("Loading...");
   const [allVerbs, setAllVerbs] = useState<VerbResult[]>([]);
-  const [tenses, setTenses] = useState<Set<string>>(new Set(tenseOrder));
-  const [classes, setClasses] = useState<Set<string>>(new Set(classLabels.map(label => label.label)));
+  const [tenses, setTenses] = useState<Set<tenseNames>>(new Set(tenseOrder));
+  const [classes, setClasses] = useState<Set<VerbType>>(new Set(classLabels.map(label => label.value)));
   const [display, setDisplay] = useState<DisplayScript>("kanji");
   const [furigana, setFurigana] = useState(false);
 
@@ -33,9 +34,20 @@ function App() {
     }
   }, [])
 
+  console.log(display);
+
   return (
     <>
       <h1>{allVerbs != null ? allVerbs.length : "oh no " + message}</h1>
+      <Quizzer
+        verbs={allVerbs}
+        options={{
+          selectedTenses: [...tenses],
+          selectedVerbTypes: [...classes],
+          displayScript: display,
+          furiganaOn: furigana,
+        }}
+       />
       <OptionsPanel 
         selectedTenses={tenses}
         selectedClasses={classes}
