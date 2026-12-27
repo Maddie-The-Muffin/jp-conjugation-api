@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 import type { VerbResult } from "../../shared/types"
 import type { QuizOptions, Question, ResultStatus } from "../src/types";
@@ -13,8 +13,10 @@ function Quizzer({
     verbs,
     options,
 }: QuizzerProps) {
+    const inputRef = useRef<HTMLInputElement>(null);
     const [status, setStatus] = useState<ResultStatus>("answering");
     const [input, setInput] = useState("");
+    const [correct, setCorrect] = useState(false);
 
     const [curQuestion, setCurQuestion] = useState<Question | null>(() =>
         fetchRandomQuestion(
@@ -36,20 +38,65 @@ function Quizzer({
             return ""; // this should never show, because when curQuestion is null a note is printed on the page instead
     }
 
+    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>): void => {
+        // todo: check e.nativeEvent.isComposing for ime users
+        
+        e.preventDefault();
+        if (status === "answering" && input === "")
+            return;
+        
+        if (status === "answering") {
+            console.log("Your answer was: " + input);
+            if (curQuestion?.tense.verb === input || 
+                curQuestion?.tense.verbHiragana === input ||
+                curQuestion?.tense.verbRomaji === input
+            )
+            {
+                setCorrect(true);
+            }
+            else {
+                setCorrect(false);
+            }
+            
+            setStatus("checked");
+        }
+        else { //status === "checked"
+            setCurQuestion(() =>
+                fetchRandomQuestion(
+                    fetchValidQuestions(verbs, options.selectedVerbTypes, options.selectedTenses)
+                ));
+            setInput("");
+            setStatus("answering");
+            inputRef.current?.focus();
+        }
+    }
+
     return (
     <>
         
         {curQuestion ? <>
             <h2>Conjugate {getDisplayVerb()} into {curQuestion.currentTense}</h2>
 
-            <form>
-
+            <form onSubmit={handleSubmit}>
+                <input 
+                ref={inputRef}
+                type="text"
+                maxLength={50}
+                required
+                onChange={(e) => setInput(e.target.value)}
+                readOnly={status === "checked"}
+                value={input}
+                />
+                <button type="submit">{status === "answering" ? "Check" : "Next"}</button>
             </form>
             </>
             :
             <p>No valid questions found! Try a different selection of options.</p>
             // todo: put verb definition
+            
         }
+        { status === "checked" && 
+        <p>{correct ? "Correct!" : `The answer is ${curQuestion!.tense.verb}`}</p>}
     </>
     )
 }

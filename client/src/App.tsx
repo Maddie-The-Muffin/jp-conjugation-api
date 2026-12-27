@@ -38,7 +38,7 @@ function App() {
 
   return (
     <>
-      <h1>{allVerbs != null ? allVerbs.length : "oh no " + message}</h1>
+      <h1>{allVerbs != null ? allVerbs.length : "Error loading verbs: " + message}</h1>
       <Quizzer
         key={`${allVerbs.length}|${[...tenses].sort().join(",")}|${[...classes].sort().join(",")}`}
         verbs={allVerbs}
