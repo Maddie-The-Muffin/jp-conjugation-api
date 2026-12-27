@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { tenseNames, VerbResult, VerbType } from '../../shared/types.ts';
-import { classLabels, tenseLabels, tenseOrder } from '../data/labels.ts';
+import { classLabels, tenseOrder } from '../data/labels.ts';
 import type { DisplayScript } from './types.ts';
 
 import { getVerbs } from "../hooks/fetchVerbs.ts";
