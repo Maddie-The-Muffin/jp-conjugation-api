@@ -3,6 +3,7 @@ import { useState, useRef } from "react";
 import type { VerbResult } from "../../shared/types"
 import type { QuizOptions, Question, ResultStatus } from "../src/types";
 import { fetchValidQuestions, fetchRandomQuestion } from "../lib/quiz.ts";
+import VerbText from "../components/VerbText.tsx"; 
 
 interface QuizzerProps {
     verbs: VerbResult[];
@@ -75,7 +76,15 @@ function Quizzer({
     <>
         
         {curQuestion ? <>
-            <h2>Conjugate {getDisplayVerb()} into {curQuestion.currentTense}</h2>
+            <h2>Conjugate</h2>
+            <VerbText
+                verb={curQuestion.verb.verb}
+                hiragana={curQuestion.verb.verbHiragana}
+                romaji={curQuestion.verb.verbRomaji}
+                currentScript={options.displayScript}
+                furiganaOn={options.furiganaOn}
+                />
+            <h2>into {curQuestion.currentTense}</h2>
 
             <form onSubmit={handleSubmit}>
                 <input 
@@ -95,6 +104,9 @@ function Quizzer({
             // todo: put verb definition
             
         }
+        { /* todo: decide how you want the correct answer to show
+            in the same display font as the verb, or the same script the user typed in?
+        */ }
         { status === "checked" && 
         <p>{correct ? "Correct!" : `The answer is ${curQuestion!.tense.verb}`}</p>}
     </>
