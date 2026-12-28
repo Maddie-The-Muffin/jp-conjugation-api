@@ -8,6 +8,7 @@ import { getVerbs } from "../hooks/fetchVerbs.ts";
 import OptionsPanel from "../components/OptionsPanel.tsx";
 import Quizzer from "../components/Quizzer.tsx";
 import ConjugationHelpMenu from "../components/ConjugationHelpMenu.tsx";
+import Footer from "../components/Footer.tsx";
 
 function App() {
   const [message, setMessage] = useState("Loading...");
@@ -63,6 +64,7 @@ function App() {
       />
 
       <ConjugationHelpMenu />
+      <Footer />
     </>
   )
 }
