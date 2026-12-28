@@ -41,7 +41,7 @@ function App() {
   return (
     <>
       <h1>Katsuyo Dojo</h1>
-      <h2>{allVerbs != null ? allVerbs.length : "Error loading verbs: " + message}</h2>
+      <h2>{allVerbs.length > 0 ? allVerbs.length : "Error loading verbs: " + message}</h2>
       <Quizzer
         key={`${allVerbs.length}|${[...tenses].sort().join(",")}|${[...classes].sort().join(",")}`}
         verbs={allVerbs}
