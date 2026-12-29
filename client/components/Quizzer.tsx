@@ -94,7 +94,7 @@ function Quizzer({
             in the same display font as the verb, or the same script the user typed in?
         */ }
         { status === "checked" && 
-        <p>{correct ? "Correct!" : `The answer is ${curQuestion!.tense.verb}`}</p>}
+        <p>{correct ? "Correct!" : `Incorrect\nThe answer is ${curQuestion!.tense.verb}`}</p>}
     </>
     )
 }
