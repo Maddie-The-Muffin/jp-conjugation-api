@@ -25,20 +25,6 @@ function Quizzer({
         )
     );
 
-    const getDisplayVerb = (): string => {
-        console.log("option: " + options.displayScript);
-        if (curQuestion !== null) {
-            if (options.displayScript === "kanji")
-                return curQuestion.verb.verb;
-            else if (options.displayScript === "hiragana")
-                return curQuestion.verb.verbHiragana;
-            else
-                return curQuestion.verb.verbRomaji;
-        }
-        else
-            return ""; // this should never show, because when curQuestion is null a note is printed on the page instead
-    }
-
     const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>): void => {
         // todo: check e.nativeEvent.isComposing for ime users
         
