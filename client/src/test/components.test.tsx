@@ -1,9 +1,108 @@
-import { describe, expect, test } from "vitest"
-import { render, screen } from "@testing-library/react"
-import { tenseLabels } from "../../data/labels"
+import { describe, expect, test, vi } from "vitest"
+import { render, screen, within } from "@testing-library/react"
+import { classLabels, tenseLabels, tenseOrder } from "../../data/labels"
 import userEvent from "@testing-library/user-event"
+import { TestVerbs } from "./verbs"
+
+// components
+import App from "../App"
 import VerbText from "../../components/VerbText"
 import ConjugationHelpMenu from "../../components/ConjugationHelpMenu"
+import Quizzer from "../../components/Quizzer"
+import { type tenseNames } from "../../../shared/types"
+import type { QuizOptions } from "../types"
+import OptionsPanel from "../../components/OptionsPanel"
+
+describe("Quizzer", () => {
+    
+    const testVerb = TestVerbs[0];
+    const curTense: tenseNames = "politePresent"
+    const correctAnswer = testVerb.tenses[curTense].tenses!.verb;
+
+    const quizOptions: QuizOptions = {
+        selectedTenses: [curTense],
+        selectedVerbTypes: ["godan", "ichidan", "irregular"], // all verb types
+        displayScript: "kanji", // default
+        furiganaOn: true, // default
+    }
+
+    test("shows 'Correct' on correct answer", async () => {
+        const user = userEvent.setup();
+        render(
+            <Quizzer verbs={[testVerb]} options={quizOptions} />
+        )
+
+        await user.type(screen.getByRole("textbox"), correctAnswer);
+        await user.click(screen.getByRole("button", { name: "Check" }));
+
+        expect(screen.getByText("Correct!")).toBeInTheDocument();
+    })
+
+    test("shows 'Incorrect' on incorrect answer", async () => {
+        const user = userEvent.setup();
+        render(
+            <Quizzer verbs={[testVerb]} options={quizOptions} />
+        )
+
+        await user.type(screen.getByRole("textbox"), "asdf");
+        await user.click(screen.getByRole("button", { name: "Check" }));
+
+        // the "incorrect" element also displays the correct answer
+        // so turn off the exact matching
+        expect(screen.getByText("Incorrect", {exact: false})).toBeInTheDocument();
+    })
+})
+
+// for App in the next test
+vi.mock("../../hooks/fetchVerbs.ts", () => ({
+    getVerbs: () => new Promise(() => {}),
+}))
+
+describe("OptionsPanel", () => {
+    test("all options are checked by default", () => {
+        render(<App />);
+
+        const group = screen.getByRole("group", { name: "Select verb types:" });
+        const checkboxes = within(group).getAllByRole("checkbox");
+        
+        // check total amount of checkboxes
+        expect(checkboxes).toHaveLength(classLabels.length + tenseOrder.length);
+        checkboxes.forEach(box => expect(box).toBeChecked());
+
+
+    })
+
+    test("unchecking every checkbox shows error messages", () => {
+        render(<OptionsPanel 
+            selectedTenses={new Set()}  
+            selectedClasses={new Set()}
+            displayMode="kanji"
+            furiganaMode={true}
+            onTensesChange={vi.fn()}
+            onClassesChange={vi.fn()}
+            onDisplayModeChange={vi.fn()}
+            onFuriganaModeChange={vi.fn()}
+        />);
+
+        expect(screen.getByText("Please select at least 1 verb class", {exact: false})).toBeInTheDocument();
+        expect(screen.getByText("Please select at least 1 conjugation", {exact: false})).toBeInTheDocument();
+    })
+
+    test("furigana checkbox is disabled in hiragana mode", () => {
+        render(<OptionsPanel 
+            selectedTenses={new Set()}  
+            selectedClasses={new Set()}
+            displayMode="hiragana"
+            furiganaMode={true}
+            onTensesChange={vi.fn()}
+            onClassesChange={vi.fn()}
+            onDisplayModeChange={vi.fn()}
+            onFuriganaModeChange={vi.fn()}
+        />);
+        
+        expect(screen.getByRole("checkbox", { name: "Show furigana?" })).toBeDisabled();
+    })
+})
 
 describe("VerbText", () => {
     test("shows furigana above the kanji in kanji mode with furigana on", () => {
