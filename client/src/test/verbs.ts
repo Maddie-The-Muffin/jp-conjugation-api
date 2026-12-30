@@ -1,5 +1,59 @@
 import type { VerbResult } from "../../../shared/types.ts";
 
+export const TestIchidanVerb: VerbResult = {
+    verb: "見る",
+        verbHiragana: "みる",
+        verbRomaji: "miru",
+        definition: "to see, to look at",
+        type: "ichidan",
+        tenses: {
+            past: { tenses: { verb: "見た", verbHiragana: "みた", verbRomaji: "mita" }, error: null },
+            negative: { tenses: { verb: "見ない", verbHiragana: "みない", verbRomaji: "minai" }, error: null },
+            pastNegative: { tenses: { verb: "見なかった", verbHiragana: "みなかった", verbRomaji: "minakatta" }, error: null },
+            te: { tenses: { verb: "見て", verbHiragana: "みて", verbRomaji: "mite" }, error: null },
+            negativeTe: { tenses: { verb: "見なくて", verbHiragana: "みなくて", verbRomaji: "minakute" }, error: null },
+            volitional: { tenses: { verb: "見よう", verbHiragana: "みよう", verbRomaji: "miyou" }, error: null },
+            politePresent: { tenses: { verb: "見ます", verbHiragana: "みます", verbRomaji: "mimasu" }, error: null },
+            politePast: { tenses: { verb: "見ました", verbHiragana: "みました", verbRomaji: "mimashita" }, error: null },
+            politeNegative: { tenses: { verb: "見ません", verbHiragana: "みません", verbRomaji: "mimasen" }, error: null },
+            politePastNegative: { tenses: { verb: "見ませんでした", verbHiragana: "みませんでした", verbRomaji: "mimasendeshita" }, error: null },
+            politeVolitional: { tenses: { verb: "見ましょう", verbHiragana: "みましょう", verbRomaji: "mimashou" }, error: null },
+            tai: { tenses: { verb: "見たい", verbHiragana: "みたい", verbRomaji: "mitai" }, error: null },
+            causative: { tenses: { verb: "見させる", verbHiragana: "みさせる", verbRomaji: "misaseru" }, error: null },
+            passive: { tenses: { verb: "見られる", verbHiragana: "みられる", verbRomaji: "mirareru" }, error: null },
+            command: { tenses: { verb: "見ろ", verbHiragana: "みろ", verbRomaji: "miro" }, error: null },
+            potential: { tenses: { verb: "見られる", verbHiragana: "みられる", verbRomaji: "mirareru" }, error: null },
+            conditional: { tenses: { verb: "見れば", verbHiragana: "みれば", verbRomaji: "mireba" }, error: null },
+        },
+}
+
+export const TestGodanVerb: VerbResult = {
+    verb: "走る",
+        verbHiragana: "はしる",
+        verbRomaji: "hashiru",
+        definition: "to run",
+        type: "godan",
+        tenses: {
+            past: { tenses: { verb: "走った", verbHiragana: "はしった", verbRomaji: "hashitta" }, error: null },
+            negative: { tenses: { verb: "走らない", verbHiragana: "はしらない", verbRomaji: "hashiranai" }, error: null },
+            pastNegative: { tenses: { verb: "走らなかった", verbHiragana: "はしらなかった", verbRomaji: "hashiranakatta" }, error: null },
+            te: { tenses: { verb: "走って", verbHiragana: "はしって", verbRomaji: "hashitte" }, error: null },
+            negativeTe: { tenses: { verb: "走らなくて", verbHiragana: "はしらなくて", verbRomaji: "hashiranakute" }, error: null },
+            volitional: { tenses: { verb: "走ろう", verbHiragana: "はしろう", verbRomaji: "hashirou" }, error: null },
+            politePresent: { tenses: { verb: "走ります", verbHiragana: "はしります", verbRomaji: "hashirimasu" }, error: null },
+            politePast: { tenses: { verb: "走りました", verbHiragana: "はしりました", verbRomaji: "hashirimashita" }, error: null },
+            politeNegative: { tenses: { verb: "走りません", verbHiragana: "はしりません", verbRomaji: "hashirimasen" }, error: null },
+            politePastNegative: { tenses: { verb: "走りませんでした", verbHiragana: "はしりませんでした", verbRomaji: "hashirimasendeshita" }, error: null },
+            politeVolitional: { tenses: { verb: "走りましょう", verbHiragana: "はしりましょう", verbRomaji: "hashirimashou" }, error: null },
+            tai: { tenses: { verb: "走りたい", verbHiragana: "はしりたい", verbRomaji: "hashiritai" }, error: null },
+            causative: { tenses: { verb: "走らせる", verbHiragana: "はしらせる", verbRomaji: "hashiraseru" }, error: null },
+            passive: { tenses: { verb: "走られる", verbHiragana: "はしられる", verbRomaji: "hashirareru" }, error: null },
+            command: { tenses: { verb: "走れ", verbHiragana: "はしれ", verbRomaji: "hashire" }, error: null },
+            potential: { tenses: { verb: "走れる", verbHiragana: "はしれる", verbRomaji: "hashireru" }, error: null },
+            conditional: { tenses: { verb: "走れば", verbHiragana: "はしれば", verbRomaji: "hashireba" }, error: null },
+        },
+}
+
 export const TestVerbs: VerbResult[] = [
     {
         verb: "見る",
