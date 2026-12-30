@@ -1,5 +1,5 @@
 // client-only types
-import type { VerbType, tenseNames, VerbDefinition, TenseInfo } from "../../shared/types";
+import type { VerbType, tenseNames, VerbDefinition, TenseInfo } from "../../shared/types.ts";
 
 export interface QuizOptions {
     selectedTenses: tenseNames[],
