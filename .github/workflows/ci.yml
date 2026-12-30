@@ -1,4 +1,3 @@
-# Copy this file to .github/workflows/ci.yml for GitHub Actions to pick it up.
 name: CI
 
 on:
@@ -48,7 +47,7 @@ jobs:
           psql -h localhost -U postgres -d jp_conjugation_test -f db/schema.sql
           psql -h localhost -U postgres -d jp_conjugation_test -f db/seed.sql
 
-      - name: Run tests
+      - name: Run API tests
         run: npx vitest run --typecheck
       
       - name: Install client dependencies
