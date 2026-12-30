@@ -55,14 +55,14 @@ describe("Quizzer", () => {
 
 // for App in the next test
 vi.mock("../../hooks/fetchVerbs.ts", () => ({
-    getVerbs: () => new Promise(() => {}),
+    getVerbs: () => Promise.resolve(TestVerbs)
 }))
 
 describe("OptionsPanel", () => {
-    test("all options are checked by default", () => {
+    test("all options are checked by default", async () => {
         render(<App />);
 
-        const group = screen.getByRole("group", { name: "Select verb types:" });
+        const group = await screen.findByRole("group", { name: "Select verb types:" });
         const checkboxes = within(group).getAllByRole("checkbox");
         
         // check total amount of checkboxes

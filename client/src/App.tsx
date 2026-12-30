@@ -11,7 +11,8 @@ import ConjugationHelpMenu from "../components/ConjugationHelpMenu.tsx";
 import Footer from "../components/Footer.tsx";
 
 function App() {
-  const [message, setMessage] = useState("Loading...");
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [allVerbs, setAllVerbs] = useState<VerbResult[]>([]);
   const [tenses, setTenses] = useState<Set<tenseNames>>(new Set(tenseOrder));
   const [classes, setClasses] = useState<Set<VerbType>>(new Set(classLabels.map(label => label.value)));
@@ -22,11 +23,15 @@ function App() {
   useEffect(() => {
     const controller = new AbortController();
     getVerbs(controller).then((res) => {
+      // needed because in dev, strictmode runs an effect twice
+      // and cancels the first request
+      if (controller.signal.aborted) return;
+      setIsLoading(false);
+
       if (typeof res === "string") { // string denotes error message
-        setMessage(res);
+        setError(res);
       }
       else {
-        setMessage(res.length.toString());
         setAllVerbs(res);
       }
     });
@@ -36,33 +41,39 @@ function App() {
     }
   }, [])
 
-  console.log(display);
-
   return (
     <>
       <h1>Katsuyo Dojo</h1>
-      <h2>{allVerbs.length > 0 ? allVerbs.length : "Error loading verbs: " + message}</h2>
-      <Quizzer
-        key={`${allVerbs.length}|${[...tenses].sort().join(",")}|${[...classes].sort().join(",")}`}
-        verbs={allVerbs}
-        options={{
-          selectedTenses: [...tenses],
-          selectedVerbTypes: [...classes],
-          displayScript: display,
-          furiganaOn: furigana,
-        }}
-       />
-      <br />
-      <OptionsPanel 
-        selectedTenses={tenses}
-        selectedClasses={classes}
-        onTensesChange={setTenses}
-        onClassesChange={setClasses}
-        displayMode={display}
-        onDisplayModeChange={setDisplay}
-        furiganaMode={furigana}
-        onFuriganaModeChange={setFurigana}
-      />
+      {isLoading && <p>Loading verbs...</p>}
+      {error && <h2>Error loading verbs: {error}</h2>}
+      {allVerbs.length > 0 && <>
+        <Quizzer
+          key={`${allVerbs.length}|${[...tenses].sort().join(",")}|${[...classes].sort().join(",")}`}
+          verbs={allVerbs}
+          options={{
+            selectedTenses: [...tenses],
+            selectedVerbTypes: [...classes],
+            displayScript: display,
+            furiganaOn: furigana,
+          }}
+        />
+        <br />
+        <OptionsPanel 
+          selectedTenses={tenses}
+          selectedClasses={classes}
+          onTensesChange={setTenses}
+          onClassesChange={setClasses}
+          displayMode={display}
+          onDisplayModeChange={setDisplay}
+          furiganaMode={furigana}
+          onFuriganaModeChange={setFurigana}
+        />
+      </>
+      }
+      { /* error message for if the API returns OK but there are no verbs in the result */
+        error === null && allVerbs.length === 0 &&
+        <p>Error: No verbs returned! Please try again later.</p>
+      }
 
       <ConjugationHelpMenu />
       <Footer />
