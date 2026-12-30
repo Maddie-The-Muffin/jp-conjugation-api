@@ -1,4 +1,4 @@
-import type { VerbResult } from "../../../shared/types";
+import type { VerbResult } from "../../../shared/types.ts";
 
 export const TestVerbs: VerbResult[] = [
     {

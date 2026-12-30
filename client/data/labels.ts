@@ -1,5 +1,5 @@
-import type { tenseNames, VerbType } from "../../shared/types";
-import type { DisplayScript } from "../src/types";
+import type { tenseNames, VerbType } from "../../shared/types.ts";
+import type { DisplayScript } from "../src/types.ts";
 
 export const tenseLabels: Record<tenseNames, string> = {
     past: "Past",
