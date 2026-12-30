@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+
 import type { tenseNames, VerbType } from '../../shared/types.ts';
 import { classLabels, tenseLabels, tenseOrder, displayLabels } from '../data/labels.ts';
 import type { DisplayScript } from '../src/types.ts';
@@ -54,17 +56,17 @@ function OptionsPanel({
             <legend>Select verb types:</legend>
 
             {classLabels.map(cl => (
-                <>
-                <label key={cl.value}>
-                    <input 
-                      type="checkbox"
-                      checked={selectedClasses.has(cl.value)}
-                      onChange={() => toggleClasses(cl.value)}
-                    />
-                    {cl.label}
-                </label>
-                <br />
-                </>
+                <Fragment key={cl.value}>
+                    <label>
+                        <input 
+                        type="checkbox"
+                        checked={selectedClasses.has(cl.value)}
+                        onChange={() => toggleClasses(cl.value)}
+                        />
+                        {cl.label}
+                    </label>
+                    <br />
+                </Fragment>
             ))}
 
             
@@ -72,17 +74,17 @@ function OptionsPanel({
             <br />
             <legend>Select conjugations:</legend>
             {tenseOrder.map(tl => (
-                <>
-                <label key={tl}>
-                    <input 
-                      type="checkbox"
-                      checked={selectedTenses.has(tl)}
-                      onChange={() => toggleTense(tl)}
-                    />
-                    {tenseLabels[tl]}
-                </label>
-                <br />
-                </>
+                <Fragment key={tl}>
+                    <label key={tl}>
+                        <input 
+                        type="checkbox"
+                        checked={selectedTenses.has(tl)}
+                        onChange={() => toggleTense(tl)}
+                        />
+                        {tenseLabels[tl]}
+                    </label>
+                    <br />
+                </Fragment>
             ))}
             {selectedTenses.size < 1 && <p>Please select at least 1 conjugation type.</p>}
 
@@ -92,7 +94,6 @@ function OptionsPanel({
         <fieldset>
             <legend>Select the display script:</legend>
             {displayLabels.map(label => (
-                    <>
                     <label key={label.value}>
                         <input 
                           type="radio"
@@ -102,7 +103,6 @@ function OptionsPanel({
                         />
                     {label.label}
                     </label>
-                    </>
             ))}
             <br />
 
