@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 
 import type { VerbResult } from "../../shared/types"
 import type { QuizOptions, Question, ResultStatus } from "../src/types";
-import { fetchValidQuestions, fetchRandomQuestion } from "../lib/quiz.ts";
+import { fetchValidQuestions, fetchRandomQuestion, checkAnswer } from "../lib/quiz.ts";
 import VerbText from "../components/VerbText.tsx"; 
 
 interface QuizzerProps {
@@ -29,22 +29,12 @@ function Quizzer({
         // todo: check e.nativeEvent.isComposing for ime users
         
         e.preventDefault();
-        if (status === "answering" && input === "")
+        if (status === "answering" && input.trim() === "")
             return;
         
         if (status === "answering") {
             console.log("Your answer was: " + input);
-            if (curQuestion?.tense.verb === input || 
-                curQuestion?.tense.verbHiragana === input ||
-                curQuestion?.tense.verbRomaji === input
-            )
-            {
-                setCorrect(true);
-            }
-            else {
-                setCorrect(false);
-            }
-            
+            setCorrect(checkAnswer(input, curQuestion!.tense));
             setStatus("checked");
         }
         else { //status === "checked"
