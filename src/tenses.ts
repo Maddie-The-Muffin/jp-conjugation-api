@@ -1,4 +1,4 @@
-import { type VerbDefinition, type Tenses, type TenseResult, type tenseNames } from "./format.ts";
+import type { VerbDefinition, Tenses, TenseResult, tenseNames } from "../shared/types.ts";
 import { getGodanNegTense, getPastNegTense, getGodanPastTense, getIchidanConjugation, teConverter, getNegTeTense, 
     getMasuForms, getTaiForm, getGodanVolitional, getGodanCausative, getGodanPassive, getGodanEForms } from "../lib/tenseHelpers.ts";
 

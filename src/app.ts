@@ -1,6 +1,7 @@
 import express, { type Express, type Request, type Response } from 'express'
 import { pool } from '../db/db.ts';
-import { toVerbFinalResult, toVerbQueryResult, type VerbResult, type VerbDefinition } from './format.ts';
+import { toVerbFinalResult, toVerbQueryResult} from './format.ts';
+import type { VerbResult, VerbDefinition } from "../shared/types.ts"
 
 type searchColumn = "" | "verb" | "verbHiragana" | "verbRomaji";
 
@@ -8,6 +9,10 @@ const app: Express = express();
 
 app.get("/", (req, res) => {
     res.json({message: "Test - Good job!!!!"});
+})
+
+app.get("/frontend", (req, res) => {
+    res.json({message: "This is the front end message"});
 })
 
 // request a verb, in romaji ("/verbs/miru")
@@ -45,6 +50,20 @@ app.get("/verbs/:id", async (req, res, next) => {
 
         const allWithTenses: VerbResult[] = allVerbs.map(toVerbFinalResult);
 
+        res.json(allWithTenses);
+    }
+    catch (err) {
+        next(err);
+    }
+})
+
+app.get("/quiz/verbs", async (_req, res, next) => {
+    try {
+        const { rows } = await pool.query("SELECT * from verbs"); 
+        if (rows.length == 0) return res.status(404).json({error: "No verbs found"});
+
+        const allVerbs: VerbDefinition[] = rows.map(toVerbQueryResult);
+        const allWithTenses: VerbResult[] = allVerbs.map(toVerbFinalResult);
         res.json(allWithTenses);
     }
     catch (err) {

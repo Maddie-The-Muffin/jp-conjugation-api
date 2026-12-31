@@ -1,4 +1,4 @@
-import { type tenseNames, type TenseResult, type VerbDefinition } from "../src/format.ts";
+import type { tenseNames, TenseResult, VerbDefinition } from "../shared/types.ts";
 import { hiraganaToRomaji } from "./hiraganaToRomaji.ts";
 
 const godanPastTenses: Record<string, string> = {

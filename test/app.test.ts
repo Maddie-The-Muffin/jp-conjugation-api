@@ -2,7 +2,7 @@ import app from "../src/app.ts";
 import { pool } from "../db/db.ts";
 import { afterAll, assert, assertType, describe, expect, test} from "vitest";
 import request from "supertest"
-import { type Tenses, type tenseNames, type VerbResult } from "../src/format.ts";
+import type { Tenses, VerbResult, tenseNames } from "../shared/types.ts";
 
 interface TestVerb {
     verb: string,
@@ -437,6 +437,14 @@ describe("Basic test suite", () =>
         const res = await request(app).get("/verbs/asdf");
 
         expect(res.status).toBe(404);
+    })
+
+    test("Quiz/verbs route returns all verbs with tenses", async () => {
+        const res = await request(app).get("/quiz/verbs");
+
+        expect(res.status).toBe(200);
+        assert.isNotEmpty(res.body);
+        assertType<VerbResult[]>(res.body);
     })
 })
 
