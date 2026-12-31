@@ -37,7 +37,9 @@ export function fetchRandomQuestion(questions: Question[]): Question | null {
 export function checkAnswer(input: string | null, answer: TenseInfo): boolean {
     if (!input?.trim()) return false; // null or whitespace check
     const noWhitespace = input.trim();
-    const normalizedInput = noWhitespace.normalize("NFKC");
+    let normalizedInput = noWhitespace.normalize("NFKC");
+    normalizedInput = normalizedInput.toLowerCase();
+
 
     return normalizedInput === answer.verb || normalizedInput === answer.verbHiragana
         || normalizedInput === answer.verbRomaji;
